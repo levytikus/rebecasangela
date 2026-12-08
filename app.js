@@ -1,0 +1,206 @@
+{
+const WA='5511964477919';
+const P=[{u:20,v:375,m:3},{u:30,v:525,m:3},{u:40,v:675,m:4},{u:50,v:750,m:5},{u:60,v:900,m:5},{u:70,v:1050,m:5},{u:80,v:1200,m:5}];
+const G=[{n:'Para começar',d:'Para quem mora sozinho ou a dois e quer experimentar a rotina de marmitas.',u:[20,30],i:'3 cardápios diferentes inclusos'},
+{n:'Para a quinzena',d:'Abastecimento quinzenal com variedade e comodidade total.',u:[40,50],i:'40 un.: 4 cardápios. 50 un.: 5 cardápios',hl:'Até 5 cardápios'},
+{n:'Para a família',d:'A família toda organizada, ou o estoque do mês inteiro no freezer.',u:[60,70,80],i:'Até 5 cardápios diferentes inclusos'}];
+const M={carb:['Arroz branco','Arroz integral','Batata-doce assada','Batata inglesa','Aipim no azeite','Purê de abóbora cabotiá','Macarrão integral','Quinoa'],
+prot:['Frango grelhado','Frango desfiado','Patinho moído refogado','Iscas de filé mignon','Peixe assado','Omelete com ervas','Tofu temperado','Lombo suíno magro'],
+acomp:['Brócolis no vapor','Cenoura sauté','Abobrinha grelhada','Vagem no azeite','Mix de legumes assados','Couve refogada no alho','Salada verde','Abóbora assada']};
+const CL={carb:'Carboidrato',prot:'Proteína',acomp:'Acompanhamento'};
+const B=["Sé", "Liberdade", "Bela Vista", "Cambuci", "Aclimação", "República", "Glicério", "Vila Deodoro", "Brás", "Consolação", "Luz", "Bom Retiro", "Pari", "Santa Cecília", "Campos Elíseos", "Higienópolis", "Vila Buarque", "Santa Efigênia", "Mooca", "Paraíso", "Morro dos Ingleses", "Canindé", "Belém", "Cerqueira César", "Jardim da Glória", "Ana Rosa", "Belenzinho", "Jardim Paulista", "Ipiranga", "Barra Funda", "Vila Mariana", "Jardim América", "Vila Monumento", "Vila Clementino", "Jardins", "Jardim Europa", "Chácara Klabin", "Ibirapuera", "Perdizes", "Pompéia", "Pompeia", "Vila Pompéia", "Vila Pompeia", "Casa Verde", "Bosque da Saúde", "Água Branca", "Parque da Mooca", "Pinheiros", "Santana", "Tatuapé", "Sumaré", "Mirandópolis", "Vila Gumercindo", "Moema", "Vila Madalena", "Ituverava", "Vila da Saúde", "Lapa", "Vila Guilherme", "Limão", "Alto da Lapa", "Vila Prudente", "Chácara Inglesa", "Itaim Bibi", "Vila Maria", "Vila Maria Baixa", "Saúde", "Planalto Paulista", "Vila Formosa", "Vila Ema", "Vila Zelina", "Vila Nova Conceição", "Parque Novo Mundo", "Mandaqui", "Alto de Pinheiros", "Vila Carrão", "Carrão", "Indianópolis", "Vila Congonhas", "Vila Olímpia", "Tucuruvi", "Jardim São Paulo", "Sacomã", "Brooklin Novo", "Vila Aricanduva", "Vila Maria Alta", "Chácara Santo Antônio", "Vila Romano", "Vila Medeiros", "Jardim da Saúde", "Brooklin", "Brooklin Paulista", "Freguesia do Ó", "Jardim Anália Franco", "Penha", "Vila Leopoldina", "Aricanduva", "Lauzane Paulista", "Vila Uberabinha", "Vila Matilde", "Butantã", "Jaçanã", "Campo Belo", "Vila Hamburguesa", "Jabaquara", "Piqueri", "Jardim Japão", "Água Funda", "Vila Nova Cachoeirinha", "Cachoeirinha", "Cidade Monções", "Cidade Jardim", "Jardim Aeroporto", "Itaberaba", "São Judas", "Vila Guarani", "Vila Antonieta", "Vila Sabrina", "Jardim Guedala", "São Lucas", "Vila Vermelha", "Casa Verde Alta", "Parque Bristol", "Artur Alvim", "Jardim Brasil", "Jaguaré", "Parque Jabaquara", "Americanópolis", "Vila Constança", "Jardim Bonfiglioli", "Morumbi", "Vila Bancária", "Cangaíba", "Pirituba", "Jardim Clímax", "Vila Ré", "Santo Amaro", "Parque Imperial", "Jardim Peri", "Vila Bonilha", "Vila Santa Catarina", "Cidade Patriarca", "Cidade São Francisco", "Cupecê", "Jardim Caboré", "Jardim Prudência", "São Domingos", "Parque São Domingos", "Jardim Rizzo", "Vila Sônia", "Jardim Monte Kemel", "Jardim Íris", "Jardim Leonor", "Jardim Nordeste", "Parque do Carmo", "Vila Andrade", "Jardim das Acácias", "Cidade Ademar", "Jardim Ester", "Jardim Peri-Peri", "Ponte Rasa", "Vila Cruzeiro", "Sapopemba", "Vila Morse", "Cidade Líder", "Itaquera", "Rio Pequeno", "Jardim Marajoara", "Jardim Campo Grande", "Vila São Francisco", "Jardim Jussara", "Jardim Miriam", "Tremembé", "Raposo Tavares", "Jardim São Luís", "São Mateus", "Capão Redondo", "Jaraguá", "Cidade Dutra", "Pedreira", "Vila das Belezas", "Interlagos", "Vila Prel"];
+const Q=[{t:'Essas marmitas foram feitas aqui em casa pela Rebeca, e são simplesmente um arraso! Feitas especialmente pro cliente, de acordo com os gostos, restrições e medidas de cada um. Rebeca consegue transformar a comida do dia a dia em algo saudável, prazeroso e super prático!',n:'ester.gmartins',s:'pelo Instagram',big:1},
+{t:'A Rebeca é uma excelente profissional, me ajudou a montar um cardápio semanal dentro do meu plano alimentar. A comida é bem temperada, diferente dessas marcas famosas de marmitas fitness.',n:'Camila Silva',s:'Plano alimentar semanal'},
+{t:'Não aguentava mais parecer que tava comendo comida de mentira KKKKKK Agora o almoço tem OUTRA energia. Feijão com gosto de feijão, tudo bem temperado com gosto de verdade.',n:'Matheus Lima',s:'Almoços práticos em casa'},
+{t:'Uma menção honrosa ao peixe com crosta de nozes, que eu quase chorei comendo de tão gostoso. É a minha favorita! Tu foi meu melhor achado de 2025!!',n:'Fernanda Fonseca',s:'Cliente regular',big:1},
+{t:'Deliciaaa, tu arrasou demais. Perfeitaaa. Já tô ansiosa pro jantar! E meu namo comeu ontem o pratinho e amoouu ❤️',n:'Juliana Souza',s:'Marmitas sob medida'},
+{t:'Honestamente, amando todas as marmitas. Muitas vezes esses congelados que a gente compra não têm gosto de nada, mas as suas são divinas. Tô muito feliz mesmo!',n:'Rodrigo Gomes',s:'Cliente mensal'}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const NB=B.map(norm);
+// área de atendimento: raio de 20 km (em linha reta) a partir do centro de operações, Rua Conde de Sarzedas, 270
+const BASE=[-23.5541619,-46.6305565],RAIO=20;
+const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const distKm=async j=>{const tries=[];
+ if(j.logradouro)tries.push(`street=${encodeURIComponent(j.logradouro)}&city=${encodeURIComponent(j.localidade)}&state=${encodeURIComponent(j.uf)}`);
+ tries.push(`postalcode=${j.cep}&country=Brasil`);
+ if(j.bairro)tries.push(`q=${encodeURIComponent(j.bairro+', '+j.localidade+', '+j.uf)}`);
+ for(const t of tries){try{const r=await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&${t}`)).json();if(r&&r[0])return Math.round(hav(BASE,[+r[0].lat,+r[0].lon])*10)/10}catch(_){}}
+ try{const b=await (await fetch(`https://brasilapi.com.br/api/cep/v2/${j.cep.replace(/\D/g,'')}`)).json();const c=b.location&&b.location.coordinates;if(c&&c.latitude&&!(c.latitude==='-23.5475'&&c.longitude==='-46.63611'))return Math.round(hav(BASE,[+c.latitude,+c.longitude])*10)/10}catch(_){}
+ return null};
+const areaMsg=(km,lugar)=>km==null?`${esc(lugar)}: CEP anotado. A Rebeca confirma a distância com você.`:km<=RAIO?`${esc(lugar)}: dentro da área de atendimento.`:`<b>${esc(lugar)} fica a cerca de ${String(km).replace('.',',')} km do centro de operações</b>, fora do raio de ${RAIO} km. Poderá haver cobrança extra de deslocamento, a combinar com a chef.`;
+const fmtD=s=>{const d=new Date(s+'T12:00');return d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'')};
+/* folha (bottom sheet) e confirmação de saída, sem nada com cara de sistema */
+document.body.insertAdjacentHTML('beforeend',`<div class="sh" id="sh" aria-hidden="true"><div class="sh-bg" data-x></div><div class="sh-p" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="sh-h"><b id="sht"></b><button type="button" class="sh-x" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="shb"></div></div></div>
+<div class="ex" id="ex" aria-hidden="true"><div class="ex-bg"></div><div class="ex-p" role="alertdialog" aria-modal="true" aria-labelledby="ext"><h3 id="ext">Já vai embora?</h3><p id="exd">Fica mais um pouquinho. Dá para montar o seu pacote em dois minutos.</p><div class="ex-b"><button type="button" class="btn ex-stay">Continuar no site</button><button type="button" class="btn ex-go">Sair</button></div></div></div>`);
+let shOpen=false,shFn=null,exOpen=false;
+function openSheet(title,html,fn){$('#sht').textContent=title;$('#shb').innerHTML=html;shFn=fn;$('#sh').classList.add('o');$('#sh').setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');if(!shOpen){shOpen=true;history.pushState({g:'sheet'},'')}setTimeout(()=>{const f=$('#shb [aria-pressed=true],#shb .day.on,#shb button:not([disabled])');f&&f.focus({preventScroll:true})},60)}
+function hideSheet(){shOpen=false;$('#sh').classList.remove('o');$('#sh').setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock')}
+function closeSheet(){if(shOpen)history.back()}
+$('#sh').addEventListener('click',e=>{if(e.target.closest('[data-x]')){closeSheet();return}shFn&&shFn(e)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(shOpen)closeSheet();else if(exOpen)hideExit()}});
+const inSite=(()=>{try{return document.referrer&&new URL(document.referrer).pathname.includes('/rebeca-sangela/')}catch(_){return false}})();
+function showExit(){exOpen=true;const pd=!!$('#qty');$('#exd').textContent=pd?'O seu pedido ainda não foi enviado. Se sair agora, ele não chega até a Rebeca.':'Fica mais um pouquinho. Dá para montar o seu pacote em dois minutos.';$('#ex').classList.add('o');$('#ex').setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');setTimeout(()=>$('.ex-stay').focus(),60)}
+function hideExit(){exOpen=false;$('#ex').classList.remove('o');$('#ex').setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock')}
+if(!inSite&&!(history.state&&history.state.g)){history.replaceState({g:'base'},'');history.pushState({g:'top'},'')}
+addEventListener('popstate',e=>{
+ if(shOpen){hideSheet();return}
+ if(e.state&&e.state.g==='base'){history.pushState({g:'top'},'');if(exOpen)hideExit();else showExit();window.__wzPop&&__wzPop(null);return}
+ if(window.__wzPop)__wzPop(e.state)
+});
+$('.ex-stay').onclick=hideExit;
+$('.ex-bg').onclick=hideExit;
+$('.ex-go').onclick=()=>{hideExit();history.go(-2);setTimeout(()=>{try{window.close()}catch(_){}},400)};
+
+if($('#cards'))$('#cards').innerHTML=G.map(g=>`<article class="card rv${g.hl?' hl':''}">${g.hl?`<span class="badge">${g.hl}</span>`:''}<h3>${g.n}</h3><p class="ds">${g.d}</p>${g.u.map(u=>{const p=P.find(x=>x.u===u);return `<div class="row"><span class="u">${u} marmitas</span><span class="pr">${brl(p.v)}</span></div>`}).join('')}<p class="inc">${g.i}</p></article>`).join('');
+if($('#qs')){$('#qs').innerHTML=Q.map((q,i)=>`<blockquote class="q${q.big?' big':''}${i>2?' hide':''}"><p>${esc(q.t)}</p><footer><span class="av">${esc(q.n.replace(/[^A-Za-zÀ-ú ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><span><b>${esc(q.n)}</b>${esc(q.s)}</span></footer></blockquote>`).join('');$('#more').onclick=()=>{document.querySelectorAll('.q.hide').forEach(x=>x.classList.remove('hide'));$('#more').remove()}}
+
+if($('#qty')){
+const SL={'Arroz branco':'arroz-branco','Arroz integral':'arroz-integral','Batata-doce assada':'batata-doce','Batata inglesa':'batata-inglesa','Aipim no azeite':'aipim','Purê de abóbora cabotiá':'pure-abobora','Macarrão integral':'macarrao','Quinoa':'quinoa','Frango grelhado':'frango-grelhado','Frango desfiado':'frango-desfiado','Patinho moído refogado':'patinho','Iscas de filé mignon':'iscas','Peixe assado':'peixe','Omelete com ervas':'omelete','Tofu temperado':'tofu','Lombo suíno magro':'lombo','Brócolis no vapor':'brocolis','Cenoura sauté':'cenoura','Abobrinha grelhada':'abobrinha','Vagem no azeite':'vagem','Mix de legumes assados':'mix-legumes','Couve refogada no alho':'couve','Salada verde':'salada','Abóbora assada':'abobora'};
+window.FOODIMG=n=>`img/pratos/${SL[n]}.webp`;window.FOODCUT=n=>`img/pratos/p/${SL[n]}.webp`;
+const S={u:20,ex:0,buy:false,act:0,menus:[],dt:'',tn:'Manhã',po:'Individuais',cat:'carb',scr:'q'};
+try{const sv=JSON.parse(localStorage.getItem('rs_pedido')||'null');if(sv&&sv.S)Object.assign(S,sv.S);if(sv&&sv.f)for(const k in sv.f){const el=$('#'+k);if(el)el.value=sv.f[k]}}catch(_){}
+S.scr='q';delete S.sent;
+const nMenus=()=>P.find(p=>p.u===S.u).m+S.ex;
+const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',prot:'',acomp:''});S.menus.length=n;if(S.act>=n)S.act=n-1};
+const done=m=>m.carb&&m.prot&&m.acomp;
+const cnt=m=>['carb','prot','acomp'].filter(k=>m[k]).length;
+const TIT={q:'Quantas marmitas?',c:'Seus cardápios',e:'Entrega e valor',d:'Finalizar pedido',ok:'Pagamento'};
+const ORD=['q','c','m','e','d','ok'];
+const API='https://fgriygnczmhmomewdihu.supabase.co/functions/v1/rebeca-pedido';
+const FIELDS=['nm','tel','em','cep','bai','end','num','comp','ob'];
+// cadastro pelo CPF: quem já pediu só informa o CPF; quem é novo preenche os dados uma única vez
+const CPFOK=c=>{if(!/^\d{11}$/.test(c)||/^(\d)\1{10}$/.test(c))return false;for(const n of [9,10]){let t=0;for(let i=0;i<n;i++)t+=+c[i]*(n+1-i);if(((t*10)%11)%10!==+c[n])return false}return true};
+const setM=m=>{$('#fin').dataset.m=m;$('#me').hidden=m!=='existe';$('#novo').hidden=m!=='novo';$('#pay').textContent=m==='cpf'?'Continuar':'Ir para pagamento'};
+setM('cpf');
+try{const c=localStorage.getItem('rs_cpf');if(c)$('#cpf').value=c}catch(_){}
+$('#cpf').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');if($('#fin').dataset.m!=='cpf')setM('cpf')});
+document.addEventListener('click',e=>{if(e.target.closest('#mesair')){$('#cpf').value='';try{localStorage.removeItem('rs_cpf')}catch(_){}setM('cpf');$('#cpf').focus()}});
+const checkCPF=async()=>{const er=$('#ferr'),c=$('#cpf').value.replace(/\D/g,'');if(!CPFOK(c)){er.textContent='Confira o CPF.';$('#cpf').focus();return}
+ const b=$('#pay');b.disabled=true;b.textContent='Procurando seu cadastro...';
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'cpf',cpf:c})});const j=await r.json();if(!r.ok)throw new Error(j.erro||'Tente de novo.');
+  try{localStorage.setItem('rs_cpf',$('#cpf').value)}catch(_){}
+  if(j.existe){$('#men').textContent='Olá, '+j.nome+'!';$('#mec').textContent=['Telefone final '+j.tel_final,j.bairro].filter(Boolean).join(' · ');$('#mefora').hidden=!(j.km>RAIO);if(j.km>RAIO)$('#mefora').innerHTML=areaMsg(j.km,j.bairro||'Seu endereço');setM('existe')}else{setM('novo');$('#nm').focus()}
+ }catch(x){er.textContent=x.message||'Sem conexão. Tente de novo.'}finally{b.disabled=false;$('#pay').textContent=$('#fin').dataset.m==='cpf'?'Continuar':'Ir para pagamento'}};
+
+function renderQty(){const p0=P.find(p=>p.u===S.u);$('#qty').innerHTML=P.map(p=>`<button type="button" class="qb" role="radio" data-u="${p.u}" aria-checked="${p.u===S.u}"><b>${p.u}</b><span>marmitas</span><i>${brl(p.v)}</i><small>${p.m} cardápios</small></button>`).join('')}
+function renderGrid(){
+ const base=P.find(p=>p.u===S.u).m;
+ $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):cnt(m)?cnt(m)+' de 3 escolhidos':'Toque para montar'}</small></span></button>`).join('')+
+ `<div class="mc add"><span><b>Cardápio extra</b><small>R$ 50 cada, além dos inclusos</small></span><div class="step"><button type="button" id="exm" aria-label="Menos um cardápio extra">&minus;</button><span id="exn">${S.ex}</span><button type="button" id="exp" aria-label="Mais um cardápio extra">+</button></div></div>`;
+ document.querySelectorAll('#mgrid .plate.mini').forEach(f=>drawMarmita(f,S.menus[+f.dataset.i],+f.dataset.i,true));
+ $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;
+}
+function renderMont(){
+ const m=S.menus[S.act];
+ $('#wzt').textContent=`Cardápio ${S.act+1}`;
+ drawMarmita($('#plate'),m,S.act);
+ const CT={carb:'Carboidrato',prot:'Proteína',acomp:'Legumes'};$('#cats').innerHTML=Object.keys(M).map(k=>`<button type="button" role="tab" data-c="${k}" aria-checked="${S.cat===k}"><i class="${m[k]?'ok':''}"></i>${CT[k]}</button>`).join('');
+ $('#tiles').innerHTML=M[S.cat].map(o=>`<button type="button" class="tile" data-o="${esc(o)}" aria-pressed="${m[S.cat]===o}"><img src="${FOODCUT(o)}" alt="" loading="lazy" width="200" height="200"><span>${esc(o)}</span></button>`).join('')+`<button type="button" class="tile sug" data-o="" aria-pressed="${!m[S.cat]}"><span class="qm">?</span><span>Deixar a Rebeca sugerir</span></button>`;
+ const last=S.act>=S.menus.length-1;$('#mnext').textContent=last?'Pronto, continuar':'Próximo cardápio';
+}
+function calc(){
+ const p=P.find(x=>x.u===S.u);const t=p.v+S.ex*50+(S.buy?200:0);
+ $('#lines').innerHTML=`<div class="ln"><span>${S.u} marmitas, ${p.m} cardápios</span><span>${brl(p.v)}</span></div>`+(S.ex?`<div class="ln"><span>${S.ex} cardápio${S.ex>1?'s':''} extra${S.ex>1?'s':''}</span><span>${brl(S.ex*50)}</span></div>`:'')+(S.buy?`<div class="ln"><span>Serviço de compras</span><span>${brl(200)}</span></div>`:'')+`<div class="ln"><span>Data preferida</span><span>${S.dt?fmtD(S.dt)+', '+S.tn.toLowerCase():'a combinar'}</span></div><div class="ln"><span>Porções</span><span>${S.po}</span></div>`;
+ $('#tot').textContent=brl(t);$('#tot2').textContent=brl(t);$('#per').textContent='Valor do serviço, sem os ingredientes';
+ $('#s2').textContent=brl(t-200);
+ $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):(cnt(m)?esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', '))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
+ try{const f={};FIELDS.forEach(k=>f[k]=$('#'+k).value);localStorage.setItem('rs_pedido',JSON.stringify({S,f}))}catch(_){}
+ $('#dtl').textContent=S.dt?fmtD(S.dt):'Escolher data';$('#dtb').classList.toggle('has',!!S.dt);
+ // até 49 marmitas: só manhã ou tarde; a partir de 50: só o dia todo
+ let lost=false;if(S.dt&&cheio(S.dt)){S.dt='';lost=true;$('#dtl').textContent='Escolher data';$('#dtb').classList.remove('has')}
+ const big=S.u>=50,okT=t=>big?t==='Dia inteiro':t!=='Dia inteiro';if(!okT(S.tn))S.tn=big?'Dia inteiro':'Manhã';
+ const tOk=t=>okT(t)&&(!S.dt||livre(S.dt,t));if(!tOk(S.tn)){const f=['Manhã','Tarde','Dia inteiro'].find(tOk);if(f)S.tn=f}
+ document.querySelectorAll('#tn button').forEach(b=>{const v=b.dataset.v,oc=S.dt&&!livre(S.dt,v);b.hidden=!okT(v);b.setAttribute('aria-checked',v===S.tn);b.disabled=!!oc;b.title=oc?'Já reservado nessa data':''});
+ $('#tnh').textContent=lost?'A data escolhida não está livre para esse tamanho de pedido. Escolha outra.':big?'Pedidos a partir de 50 marmitas ocupam o dia todo.':(S.dt&&ocup(S.dt).length?'Turno já reservado nessa data aparece apagado.':'');
+ document.querySelectorAll('#po button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===S.po));$('#buy').setAttribute('aria-pressed',S.buy);
+}
+/* telas: cada passo vira uma tela, e o voltar do celular volta um passo */
+function show(s,dir,push){
+ if(S.sent&&s!=='ok'&&s!=='q'&&s!=='c'&&s!=='m')s='ok';
+ const prev=S.scr;S.scr=s;
+ if(dir==null)dir=ORD.indexOf(s)>=ORD.indexOf(prev)?1:-1;
+ document.querySelectorAll('#stage .scr').forEach(x=>{const on=x.dataset.s===s;x.classList.toggle('on',on);x.classList.remove('fwd','bwd');if(on){void x.offsetWidth;x.classList.add(dir>0?'fwd':'bwd')}});
+ const st=s==='m'?'c':s;document.querySelectorAll('#sbar li').forEach(li=>{const i=ORD.indexOf(li.dataset.s),c=ORD.indexOf(st);li.className=li.dataset.s===st?'cur':i<c?'done':''});
+ if(s==='m')renderMont();else $('#wzt').textContent=TIT[s];
+ if(s==='c')renderGrid();
+ if(s==='e')calc();
+ if(push)history.pushState({g:'w',s,a:S.act},'');
+ const top=$('#monte').getBoundingClientRect().top;if(top<0||top>innerHeight*.4)$('#monte').scrollIntoView({behavior:'smooth'});
+}
+window.__wzPop=st=>{if(st&&st.g==='w'){if(st.s==='m')S.act=st.a||0;show(st.s,null,false)}else show('q',-1,false)};
+document.addEventListener('click',e=>{
+ const qb=e.target.closest('.qb');if(qb){S.u=+qb.dataset.u;syncMenus();renderQty();calc();return}
+ const go=e.target.closest('#stage .go');if(go){show(go.dataset.go,1,true);return}
+ const bk=e.target.closest('#stage .back');if(bk){history.back();return}
+ const mc=e.target.closest('.mc[data-i]');if(mc){S.act=+mc.dataset.i;const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';show('m',1,true);return}
+ if(e.target.closest('#exp')){S.ex=Math.min(5,S.ex+1);syncMenus();renderGrid();calc();return}
+ if(e.target.closest('#exm')){S.ex=Math.max(0,S.ex-1);syncMenus();renderGrid();calc();return}
+ const ct=e.target.closest('#cats button');if(ct){S.cat=ct.dataset.c;renderMont();return}
+ const tl=e.target.closest('#tiles .tile');if(tl){const m=S.menus[S.act];m[S.cat]=tl.dataset.o;calc();
+  const nx=['carb','prot','acomp'].find(k=>!m[k]);renderMont();if(nx&&tl.dataset.o){setTimeout(()=>{if(S.scr==='m'){S.cat=nx;renderMont()}},650)}return}
+});
+$('#mnext').onclick=()=>{if(S.act<S.menus.length-1){S.act++;const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';history.replaceState({g:'w',s:'m',a:S.act},'');show('m',1,false)}else{show('e',1,true)}};
+$('#buy').onclick=()=>{S.buy=!S.buy;calc()};
+$('#fin').addEventListener('submit',async e=>{e.preventDefault();const er=$('#ferr');er.textContent='';
+ const v=k=>$('#'+k).value.trim(),M=$('#fin').dataset.m;
+ if(M==='cpf'){checkCPF();return}
+ if(M==='novo'){const need=[['nm','seu nome completo'],['tel','seu telefone com DDD'],['em','seu e-mail'],['end','o endereço'],['num','o número']].find(([k])=>!v(k));
+ if(need){er.textContent='Falta preencher '+need[1]+'.';$('#'+need[0]).focus();return}
+ if(v('tel').replace(/\D/g,'').length<10){er.textContent='Confira o telefone, com DDD.';$('#tel').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em'))){er.textContent='Confira o e-mail.';$('#em').focus();return}}
+ const b=$('#pay');b.disabled=true;b.textContent='Registrando seu pedido...';
+ try{
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cpf:v('cpf').replace(/\D/g,''),distancia_km:S.km??null,nome:v('nm'),telefone:v('tel'),email:v('em'),cep:v('cep'),bairro:v('bai'),endereco:v('end'),numero:v('num'),complemento:v('comp'),cidade:S.cidade||'',uf:S.uf||'',observacoes:v('ob'),pacote:S.u,cardapios:S.menus,cardapios_extras:S.ex,servico_compras:S.buy,porcoes:S.po,data_preferida:S.dt||null,turno:S.tn})});
+  const j=await r.json().catch(()=>({}));
+  if(j.ocupado){loadAgenda()}
+  if(!r.ok||!j.ok)throw new Error(j.erro||'Não foi possível registrar o pedido. Tente de novo.');
+  S.sent=j.numero;try{localStorage.removeItem('rs_pedido');}catch(_){}
+  $('#okt').textContent=`Pedido nº ${j.numero} recebido!`;
+  if(j.link_pagamento){$('#okd').textContent='Estamos te levando para a página segura do PagBank para pagar o sinal de R$ 200. A data fica reservada assim que o pagamento for confirmado.';$('#okpay').href=j.link_pagamento;$('#okpay').style.display='';show('ok',1,true);setTimeout(()=>{location.href=j.link_pagamento},1800)}
+  else{$('#okd').textContent='Seu pedido já chegou para a Rebeca. Para reservar a data, pague o sinal pelo PIX abaixo.';
+   const code=pixCode('PEDIDO'+j.numero);pixQR($('#pixqr'),code);$('#pix').hidden=false;$('#okwa').style.display='none';
+   $('#pixcp').onclick=async()=>{try{await navigator.clipboard.writeText(code)}catch(_){const t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$('#pixcp').textContent='Código copiado!';setTimeout(()=>$('#pixcp').textContent='Copiar código PIX',2200)};
+   $('#pixwa').href='https://wa.me/5511964477919?text='+encodeURIComponent(`Olá, Rebeca! Segue o comprovante do sinal do pedido nº ${j.numero}.`);
+   show('ok',1,true)}
+ }catch(x){er.textContent=x.message||'Sem conexão. Tente de novo.'}
+ finally{b.disabled=false;b.textContent=$('#fin').dataset.m==='cpf'?'Continuar':'Ir para pagamento'}
+});
+FIELDS.filter(k=>k!=='cep').forEach(k=>$('#'+k).addEventListener('input',calc));
+$('#tel').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+document.querySelectorAll('.seg[id="tn"],.seg[id="po"]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[g.id]=b.dataset.v;calc()}));
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const minD=new Date();minD.setHours(0,0,0,0);minD.setDate(minD.getDate()+2);
+let cal=null;
+// agenda: datas e turnos já escolhidos por outros clientes ficam bloqueados (a chef pode liberar no painel)
+let OC={};const ocup=d=>OC[d]||[];const livre=(d,t)=>{const k=ocup(d);return!(k.includes('Dia inteiro')||(t==='Dia inteiro'&&k.length)||k.includes(t))};const cheio=d=>S.u>=50?!livre(d,'Dia inteiro'):!['Manhã','Tarde'].some(t=>livre(d,t));
+const loadAgenda=()=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'agenda'})}).then(r=>r.json()).then(j=>{OC={};(j.ocupados||[]).forEach(([d,t])=>(OC[d]=OC[d]||[]).push(t));if(S.dt&&cheio(S.dt))S.dt='';calc()}).catch(()=>{});
+loadAgenda();
+function calHTML(){const y=cal.getFullYear(),mo=cal.getMonth(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
+ const canPrev=new Date(y,mo,1)>new Date(minD.getFullYear(),minD.getMonth(),1);let c='';
+ for(let i=0;i<first;i++)c+='<span></span>';
+ for(let d=1;d<=n;d++){const dd=new Date(y,mo,d),id=ymd(dd),full=dd>=minD&&cheio(id),off=dd<minD||full;c+=`<button type="button" class="day${id===S.dt?' on':''}${full?' full':''}" data-d="${id}"${off?' disabled':''}${full?' title="Data já reservada"':''}>${d}</button>`}
+ return `<div class="cal"><div class="calh"><button type="button" class="cn" data-m="-1" aria-label="Mês anterior"${canPrev?'':' disabled'}>‹</button><b>${MES[mo]} de ${y}</b><button type="button" class="cn" data-m="1" aria-label="Próximo mês">›</button></div><div class="wk"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="grid">${c}</div><p class="calnote">Datas riscadas já estão reservadas. A data só fica garantida depois do sinal.</p></div>`}
+$('#dtb').onclick=()=>{const b=S.dt?new Date(S.dt+'T12:00'):minD;cal=new Date(b.getFullYear(),b.getMonth(),1);
+ openSheet('Data preferida',calHTML(),e=>{const n=e.target.closest('.cn');if(n&&!n.disabled){cal.setMonth(cal.getMonth()+(+n.dataset.m));$('#shb').innerHTML=calHTML();return}
+  const d=e.target.closest('.day');if(d&&!d.disabled){S.dt=d.dataset.d;calc();closeSheet()}})};
+$('#cep').addEventListener('input',async e=>{
+ let r=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=r.length>5?r.slice(0,5)+'-'+r.slice(5):r;S.bairro='';const out=$('#cepmsg');out.className='cepmsg';out.textContent='';calc();
+ if(r.length!==8)return;out.textContent='Consultando...';
+ try{const j=await (await fetch(`https://viacep.com.br/ws/${r}/json/`)).json();if(j.erro)throw 0;
+  S.bairro=j.bairro||j.localidade||'';S.cidade=j.localidade||'';S.uf=j.uf||'';if(j.logradouro&&!$('#end').value)$('#end').value=j.logradouro;if(j.bairro)$('#bai').value=j.bairro;const nb=norm(j.bairro||'');if(j.logradouro)setTimeout(()=>$('#num').focus(),50);
+  out.className='cepmsg';out.textContent='Calculando a distância...';
+  const km=await distKm(j);S.km=km;out.className='cepmsg '+(km==null||km<=RAIO?'ok':'no');out.innerHTML=areaMsg(km,j.bairro?(j.localidade!=='São Paulo'?j.bairro+', '+j.localidade:j.bairro):j.localidade);
+ }catch(_){out.textContent='CEP anotado. Confirmo a região com você.'}
+ calc();
+});
+
+syncMenus();renderQty();calc();show('q',1,false);
+}
+const top=$('#top');const onS=()=>top.classList.toggle('s',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
