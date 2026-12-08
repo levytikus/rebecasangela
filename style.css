@@ -516,3 +516,7 @@ summary::after{background:var(--bg)}
  .label .tag{font-size:14px!important}
  .label small{font-size:15px}
 }
+
+.eyebrow{margin:0 0 18px;font:700 11px/1.2 Figtree,sans-serif;letter-spacing:.19em;color:var(--ol);text-transform:uppercase}
+.eyebrow span{color:var(--co);padding:0 5px}
+@media(max-width:760px){.eyebrow{margin-bottom:12px;font-size:10px;letter-spacing:.17em}}
