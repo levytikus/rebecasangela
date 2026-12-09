@@ -4,9 +4,10 @@ const P=[{u:20,v:375,m:3},{u:30,v:525,m:3},{u:40,v:675,m:4},{u:50,v:750,m:5},{u:
 const G=[{n:'Para começar',d:'Para quem mora sozinho ou a dois e quer experimentar a rotina de marmitas.',u:[20,30],i:'3 cardápios diferentes inclusos'},
 {n:'Para a quinzena',d:'Abastecimento quinzenal com variedade e comodidade total.',u:[40,50],i:'40 un.: 4 cardápios. 50 un.: 5 cardápios',hl:'Até 5 cardápios'},
 {n:'Para a família',d:'A família toda organizada, ou o estoque do mês inteiro no freezer.',u:[60,70,80],i:'Até 5 cardápios diferentes inclusos'}];
-const M={carb:['Arroz branco','Arroz integral','Batata-doce assada','Batata inglesa','Aipim no azeite','Purê de abóbora cabotiá','Macarrão integral','Quinoa'],
+const M={carb:['Arroz branco','Arroz integral','Batata-doce assada','Batata inglesa','Aipim no azeite','Macarrão integral','Quinoa'],
 prot:['Frango grelhado','Frango desfiado','Patinho moído refogado','Iscas de filé mignon','Peixe assado','Omelete com ervas','Tofu temperado','Lombo suíno magro'],
-acomp:['Brócolis no vapor','Cenoura sauté','Abobrinha grelhada','Vagem no azeite','Mix de legumes assados','Couve refogada no alho','Salada verde','Abóbora assada']};
+acomp:['Brócolis no vapor','Cenoura sauté','Abobrinha grelhada','Vagem no azeite','Mix de legumes assados','Couve refogada no alho','Salada verde','Abóbora assada','Purê de abóbora cabotiá']};
+/*itens extras*/const XN=[["carb","Arroz","Arroz com amêndoas","arroz-amendoas"],["carb","Arroz","Arroz à grega","arroz-grega"],["carb","Arroz","Arroz com açafrão","arroz-acafrao"],["carb","Arroz","Arroz 7 grãos","arroz-7-graos"],["carb","Arroz","Arroz com brócolis","arroz-brocolis"],["carb","Arroz","Arroz com cenoura","arroz-cenoura"],["carb","Arroz","Arroz com vagem","arroz-vagem"],["acomp","","Purê de batata","pure-batata"],["acomp","","Purê de mandioquinha","pure-mandioquinha"],["carb","Batata e raízes","Mandioquinha assada","mandioquinha-assada"],["acomp","","Batata rústica","batata-rustica"],["acomp","","Polenta cremosa","polenta"],["carb","Massas","Macarrão fusilli","macarrao-simples"],["carb","Massas","Macarrão ao molho branco","macarrao-branco"],["carb","Massas","Macarrão ao pesto","macarrao-pesto"],["acomp","","Farofa de cuscuz","farofa-cuscuz"],["acomp","","Farofa","farofa"],["acomp","","Feijão","feijao"],["acomp","","Couve-flor assada","couve-flor"],["acomp","","Quiabo refogado","quiabo"],["acomp","","Cenoura e ervilha","cenoura-ervilha"],["acomp","","Cenoura assada","cenoura-assada"],["acomp","","Cenoura refogada","cenoura-refogada"],["acomp","","Tomate assado","tomate-assado"],["acomp","","Pimentão refogado","pimentao-refogado"],["acomp","","Salada de beterraba","salada-beterraba"],["acomp","","Vinagrete de abacaxi","vinagrete-abacaxi"],["acomp","","Banana grelhada","banana-grelhada"],["acomp","","Creme de milho","creme-milho"],["prot","Frango","Sobrecoxa assada","sobrecoxa-assada"],["prot","Frango","Sobrecoxa ao molho de laranja","sobrecoxa-laranja"],["prot","Frango","Frango assado com páprica","frango-paprica"],["prot","Frango","Frango cremoso","frango-cremoso"],["prot","Frango","Frango ao curry","frango-curry"],["prot","Frango","Strogonoff de frango","strogonoff-frango"],["prot","Frango","Fricassê de frango","fricasse"],["prot","Frango","Tiras de frango","tiras-frango"],["prot","Frango","Iscas de frango","iscas-frango"],["prot","Frango","Frango ao gorgonzola","frango-gorgonzola"],["prot","Frango","Frango com mostarda e mel","frango-mostarda-mel"],["prot","Frango","Frango oriental","frango-oriental"],["prot","Peixe","Salmão ao maracujá","salmao-maracuja"],["prot","Peixe","Salmão com cebola e páprica","salmao-cebola"],["prot","Peixe","Salmão ao limão siciliano","salmao-limao"],["prot","Peixe","Tilápia grelhada","tilapia"],["prot","Peixe","Merluza empanada","merluza"],["prot","Peixe","Saint Peter com ervas finas","saint-peter"],["prot","Peixe","Peixe ao pesto","peixe-pesto"],["prot","Carne","Bife de alcatra acebolado","alcatra-acebolada"],["prot","Carne","Carne assada","carne-assada"],["prot","Carne","Carne de panela","carne-panela"],["prot","Carne","Hambúrguer caseiro","hamburguer"],["prot","Carne","Ragu de carne","ragu"],["prot","Carne","Baby beef com pimentão","baby-beef"],["prot","Carne","Picadinho","picadinho"],["prot","Carne","Tiras de carne","tiras-carne"],["prot","Carne","Carne oriental com legumes","carne-oriental"],["prot","Carne","Carne desfiada","carne-desfiada"],["prot","Suínos","Filé suíno com ervas finas","file-suino-ervas"],["prot","Suínos","Costelinha assada","costelinha"],["prot","Carne","Strogonoff de mignon","strogonoff-mignon"],["prot","Carne","Filé acebolado com gorgonzola","file-gorgonzola"],["prot","Suínos","Bisteca ao molho de laranja","bisteca-laranja"],["prot","Suínos","Lombo assado","lombo-assado"],["prot","Suínos","Lombo desfiado","lombo-desfiado"],["prot","Suínos","Filé mignon suíno ao barbecue","file-suino-barbecue"]],GR={"Arroz branco":"Arroz","Arroz integral":"Arroz","Batata-doce assada":"Batata e raízes","Batata inglesa":"Batata e raízes","Aipim no azeite":"Batata e raízes","Macarrão integral":"Massas","Quinoa":"Outros","Frango grelhado":"Frango","Frango desfiado":"Frango","Patinho moído refogado":"Carne","Iscas de filé mignon":"Carne","Peixe assado":"Peixe","Omelete com ervas":"Outras","Tofu temperado":"Outras","Lombo suíno magro":"Suínos"};const SLX={};XN.forEach(([c,g,n,sl])=>{M[c].push(n);if(g)GR[n]=g;SLX[n]=sl});
 const CL={carb:'Carboidrato',prot:'Proteína',acomp:'Acompanhamento'};
 const B=["Sé", "Liberdade", "Bela Vista", "Cambuci", "Aclimação", "República", "Glicério", "Vila Deodoro", "Brás", "Consolação", "Luz", "Bom Retiro", "Pari", "Santa Cecília", "Campos Elíseos", "Higienópolis", "Vila Buarque", "Santa Efigênia", "Mooca", "Paraíso", "Morro dos Ingleses", "Canindé", "Belém", "Cerqueira César", "Jardim da Glória", "Ana Rosa", "Belenzinho", "Jardim Paulista", "Ipiranga", "Barra Funda", "Vila Mariana", "Jardim América", "Vila Monumento", "Vila Clementino", "Jardins", "Jardim Europa", "Chácara Klabin", "Ibirapuera", "Perdizes", "Pompéia", "Pompeia", "Vila Pompéia", "Vila Pompeia", "Casa Verde", "Bosque da Saúde", "Água Branca", "Parque da Mooca", "Pinheiros", "Santana", "Tatuapé", "Sumaré", "Mirandópolis", "Vila Gumercindo", "Moema", "Vila Madalena", "Ituverava", "Vila da Saúde", "Lapa", "Vila Guilherme", "Limão", "Alto da Lapa", "Vila Prudente", "Chácara Inglesa", "Itaim Bibi", "Vila Maria", "Vila Maria Baixa", "Saúde", "Planalto Paulista", "Vila Formosa", "Vila Ema", "Vila Zelina", "Vila Nova Conceição", "Parque Novo Mundo", "Mandaqui", "Alto de Pinheiros", "Vila Carrão", "Carrão", "Indianópolis", "Vila Congonhas", "Vila Olímpia", "Tucuruvi", "Jardim São Paulo", "Sacomã", "Brooklin Novo", "Vila Aricanduva", "Vila Maria Alta", "Chácara Santo Antônio", "Vila Romano", "Vila Medeiros", "Jardim da Saúde", "Brooklin", "Brooklin Paulista", "Freguesia do Ó", "Jardim Anália Franco", "Penha", "Vila Leopoldina", "Aricanduva", "Lauzane Paulista", "Vila Uberabinha", "Vila Matilde", "Butantã", "Jaçanã", "Campo Belo", "Vila Hamburguesa", "Jabaquara", "Piqueri", "Jardim Japão", "Água Funda", "Vila Nova Cachoeirinha", "Cachoeirinha", "Cidade Monções", "Cidade Jardim", "Jardim Aeroporto", "Itaberaba", "São Judas", "Vila Guarani", "Vila Antonieta", "Vila Sabrina", "Jardim Guedala", "São Lucas", "Vila Vermelha", "Casa Verde Alta", "Parque Bristol", "Artur Alvim", "Jardim Brasil", "Jaguaré", "Parque Jabaquara", "Americanópolis", "Vila Constança", "Jardim Bonfiglioli", "Morumbi", "Vila Bancária", "Cangaíba", "Pirituba", "Jardim Clímax", "Vila Ré", "Santo Amaro", "Parque Imperial", "Jardim Peri", "Vila Bonilha", "Vila Santa Catarina", "Cidade Patriarca", "Cidade São Francisco", "Cupecê", "Jardim Caboré", "Jardim Prudência", "São Domingos", "Parque São Domingos", "Jardim Rizzo", "Vila Sônia", "Jardim Monte Kemel", "Jardim Íris", "Jardim Leonor", "Jardim Nordeste", "Parque do Carmo", "Vila Andrade", "Jardim das Acácias", "Cidade Ademar", "Jardim Ester", "Jardim Peri-Peri", "Ponte Rasa", "Vila Cruzeiro", "Sapopemba", "Vila Morse", "Cidade Líder", "Itaquera", "Rio Pequeno", "Jardim Marajoara", "Jardim Campo Grande", "Vila São Francisco", "Jardim Jussara", "Jardim Miriam", "Tremembé", "Raposo Tavares", "Jardim São Luís", "São Mateus", "Capão Redondo", "Jaraguá", "Cidade Dutra", "Pedreira", "Vila das Belezas", "Interlagos", "Vila Prel"];
 const Q=[{t:'Essas marmitas foram feitas aqui em casa pela Rebeca, e são simplesmente um arraso! Feitas especialmente pro cliente, de acordo com os gostos, restrições e medidas de cada um. Rebeca consegue transformar a comida do dia a dia em algo saudável, prazeroso e super prático!',n:'ester.gmartins',s:'pelo Instagram',big:1},
@@ -65,17 +66,21 @@ if($('#qs')){$('#qs').innerHTML=Q.map((q,i)=>`<blockquote class="q${q.big?' big'
 
 if($('#qty')){
 const SL={'Arroz branco':'arroz-branco','Arroz integral':'arroz-integral','Batata-doce assada':'batata-doce','Batata inglesa':'batata-inglesa','Aipim no azeite':'aipim','Purê de abóbora cabotiá':'pure-abobora','Macarrão integral':'macarrao','Quinoa':'quinoa','Frango grelhado':'frango-grelhado','Frango desfiado':'frango-desfiado','Patinho moído refogado':'patinho','Iscas de filé mignon':'iscas','Peixe assado':'peixe','Omelete com ervas':'omelete','Tofu temperado':'tofu','Lombo suíno magro':'lombo','Brócolis no vapor':'brocolis','Cenoura sauté':'cenoura','Abobrinha grelhada':'abobrinha','Vagem no azeite':'vagem','Mix de legumes assados':'mix-legumes','Couve refogada no alho':'couve','Salada verde':'salada','Abóbora assada':'abobora'};
-window.FOODIMG=n=>`img/pratos/${SL[n]}.webp`;window.FOODCUT=n=>`img/pratos/p/${SL[n]}.webp`;
-const S={u:20,ex:0,buy:false,act:0,menus:[],dt:'',tn:'Manhã',po:'Individuais',cat:'carb',scr:'q'};
+Object.assign(SL,SLX);window.FOODIMG=n=>`img/pratos/${SL[n]}.webp`;window.FOODCUT=n=>`img/pratos/p/${SL[n]}.webp`;
+const S={u:20,ex:0,buy:false,act:0,menus:[],dt:'',tn:'Manhã',po:'Individuais',cat:'carb',sub:{},scr:'q',pc:0};
 try{const sv=JSON.parse(localStorage.getItem('rs_pedido')||'null');if(sv&&sv.S)Object.assign(S,sv.S);if(sv&&sv.f)for(const k in sv.f){const el=$('#'+k);if(el)el.value=sv.f[k]}}catch(_){}
 S.scr='q';delete S.sent;
 try{const qu=+new URLSearchParams(location.search).get('u');if(P.some(p=>p.u===qu))S.u=qu}catch(_){}
 const nMenus=()=>P.find(p=>p.u===S.u).m+S.ex;
-const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',prot:'',acomp:''});S.menus.length=n;if(S.act>=n)S.act=n-1};
-const done=m=>m.carb&&m.prot&&m.acomp;
-const cnt=m=>['carb','prot','acomp'].filter(k=>m[k]).length;
-const TIT={q:'Quantas marmitas?',c:'Seus cardápios',e:'Entrega e valor',d:'Finalizar pedido',ok:'Pagamento'};
-const ORD=['q','c','m','e','d','ok'];
+const syncMenus=()=>{const n=nMenus();while(S.menus.length<n)S.menus.push({carb:'',carb2:'',prot:'',acomp:'',acomp2:'',sug:'',pc:''});S.menus.length=n;S.menus.forEach(m=>{m.carb2=m.carb2||'';m.acomp2=m.acomp2||''});if(S.act>=n)S.act=n-1};
+const KEYS5=['carb','carb2','prot','acomp','acomp2'];
+const sel=(m,c)=>c==='prot'?[m.prot].filter(Boolean):c==='carb'?[m.carb,m.carb2].filter(Boolean):[m.acomp,m.acomp2].filter(Boolean);
+const setSel=(m,c,a)=>{if(c==='prot')m.prot=a[0]||'';else if(c==='carb'){m.carb=a[0]||'';m.carb2=a[1]||''}else{m.acomp=a[0]||'';m.acomp2=a[1]||''}};
+const done=m=>!!m.sug||!!m.prot;
+const mtxt=m=>m.sug||[m.carb,m.carb2,m.prot,m.acomp,m.acomp2].filter(Boolean).join(', ');
+const cnt=m=>m.sug?3:KEYS5.filter(k=>m[k]).length;
+const TIT={q:'Quantas marmitas?',c:'Seus cardápios',o:'Escolha como montar',p:'Sugestões da Chef',e:'Entrega e valor',d:'Finalizar pedido',ok:'Pagamento'};
+const ORD=['q','c','o','m','p','l','e','d','ok'];
 const API='https://fgriygnczmhmomewdihu.supabase.co/functions/v1/rebeca-pedido';
 const FIELDS=['nm','tel','em','cep','bai','end','num','comp','ob'];
 // cadastro pelo CPF: quem já pediu só informa o CPF; quem é novo preenche os dados uma única vez
@@ -93,27 +98,53 @@ const checkCPF=async()=>{const er=$('#ferr'),c=$('#cpf').value.replace(/\D/g,'')
  }catch(x){er.textContent=x.message||'Sem conexão. Tente de novo.'}finally{b.disabled=false;$('#pay').textContent=$('#fin').dataset.m==='cpf'?'Continuar':'Ir para pagamento'}};
 
 function renderQty(){const p0=P.find(p=>p.u===S.u);$('#qty').innerHTML=P.map(p=>`<button type="button" class="qb" role="radio" data-u="${p.u}" aria-checked="${p.u===S.u}"><b>${p.u}</b><span>marmitas</span><i>${brl(p.v)}</i><small>${p.m} cardápios</small></button>`).join('')}
+const CHEFIC='<svg viewBox="0 0 300 220" role="img" aria-label="Sugestão da Chef"><rect x="10" y="12" width="266" height="195" rx="22" fill="#371014"/><g fill="none" stroke="#CCA957" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M62 150h152M76 150a62 62 0 0 1 124 0M138 88V68M122 68h32"/></g></svg>';
 function renderGrid(){
  const base=P.find(p=>p.u===S.u).m;
- $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):cnt(m)?cnt(m)+' de 3 escolhidos':'Toque para montar'}</small></span></button>`).join('')+
+ $('#mgrid').innerHTML=S.menus.map((m,i)=>`<button type="button" class="mc${done(m)?' ok':''}" data-i="${i}"><figure class="plate mini" data-i="${i}"></figure><span><b>Cardápio ${i+1}${i>=base?' <em>extra</em>':''}</b><small>${done(m)?esc(mtxt(m)):!cnt(m)?'Toque para montar':'Falta escolher a proteína'}</small></span></button>`).join('')+
  `<div class="mc add"><span><b>Cardápio extra</b><small>R$ 50 cada, além dos inclusos</small></span><div class="step"><button type="button" id="exm" aria-label="Menos um cardápio extra">&minus;</button><span id="exn">${S.ex}</span><button type="button" id="exp" aria-label="Mais um cardápio extra">+</button></div></div>`;
- document.querySelectorAll('#mgrid .plate.mini').forEach(f=>drawMarmita(f,S.menus[+f.dataset.i],+f.dataset.i,true));
+ document.querySelectorAll('#mgrid .plate.mini').forEach(f=>{const m=S.menus[+f.dataset.i];const sx=m.sug&&findSug(m.sug);if(sx)drawMarmita(f,sugItems(sx.i),+f.dataset.i,true,true);else if(m.sug){f.classList.add('chef');f.innerHTML=CHEFIC}else drawMarmita(f,m,+f.dataset.i,true)});
  $('#exm').disabled=S.ex===0;$('#exp').disabled=S.ex>=5;
 }
+const MH='Escolha a proteína e até 2 itens entre carboidratos e acompanhamentos.';let mht;
+function mhint(t){const p=$('#mhint');if(!p)return;p.textContent=t;p.classList.add('w');clearTimeout(mht);mht=setTimeout(()=>{p.textContent=MH;p.classList.remove('w')},4000)}
 function renderMont(){
  const m=S.menus[S.act];
  $('#wzt').textContent=`Cardápio ${S.act+1}`;
  drawMarmita($('#plate'),m,S.act);
- const CT={carb:'Carboidrato',prot:'Proteína',acomp:'Legumes'};$('#cats').innerHTML=Object.keys(M).map(k=>`<button type="button" role="tab" data-c="${k}" aria-checked="${S.cat===k}"><i class="${m[k]?'ok':''}"></i>${CT[k]}</button>`).join('');
- $('#tiles').innerHTML=M[S.cat].map(o=>`<button type="button" class="tile" data-o="${esc(o)}" aria-pressed="${m[S.cat]===o}"><img src="${FOODCUT(o)}" alt="" loading="lazy" width="200" height="200"><span>${esc(o)}</span></button>`).join('')+`<button type="button" class="tile sug" data-o="" aria-pressed="${!m[S.cat]}"><span class="qm">?</span><span>Deixar a Rebeca sugerir</span></button>`;
+ const CT={carb:'Carboidrato',prot:'Proteína',acomp:'Acompanhamentos'};$('#cats').innerHTML=Object.keys(M).map(k=>`<button type="button" role="tab" data-c="${k}" aria-checked="${S.cat===k}"><i class="${sel(m,k).length?'ok':''}"></i>${CT[k]}</button>`).join('');
+ const ORDG=['Frango','Peixe','Carne','Suínos','Outras','Arroz','Batata e raízes','Massas','Outros'],gs=[...new Set(M[S.cat].map(o=>GR[o]).filter(Boolean))].sort((x,y)=>ORDG.indexOf(x)-ORDG.indexOf(y)),sv=S.sub[S.cat],cg=sv==='*'?'':(sv&&gs.includes(sv)?sv:(sel(m,S.cat)[0]&&GR[sel(m,S.cat)[0]])||gs[0]||'');
+ $('#subs').innerHTML=gs.length>1?[...gs,'Todos'].map(g=>`<button type="button" data-g="${g==='Todos'?'*':esc(g)}" aria-pressed="${(g==='Todos'?'':g)===cg}">${g}</button>`).join(''):'';$('#subs').hidden=gs.length<2;
+ $('#tiles').innerHTML=M[S.cat].filter(o=>!cg||GR[o]===cg).map(o=>`<button type="button" class="tile" data-o="${esc(o)}" aria-pressed="${sel(m,S.cat).includes(o)}"><img src="${FOODCUT(o)}" alt="" loading="lazy" width="200" height="200"><span>${esc(o)}</span></button>`).join('')+`<button type="button" class="tile sug" data-o="" aria-pressed="${!sel(m,S.cat).length}"><span class="qm">?</span><span>Deixar a Rebeca sugerir</span></button>`;
  const last=S.act>=S.menus.length-1;$('#mnext').textContent=last?'Pronto, continuar':'Próximo cardápio';
 }
+function renderP(){$('#prots').innerHTML=SUG.map((g,i)=>`<button type="button" class="prot" data-k="${i}"><img src="img/pratos/p/${g.img}.webp" alt="" loading="lazy" width="200" height="200"><b>${g.k}</b><small>${g.l.length} combinações</small></button>`).join('')}
+function sugItems(it){return{carb:it[0]||'',prot:it[1]||'',acomp:it[2]||''}}
+function findSug(t){for(const g of SUG){const x=g.l.find(l=>l.t===t);if(x)return x}return null}
+function renderL(){const m=S.menus[S.act];$('#dishes').innerHTML=SUG[S.pc].l.map((x,j)=>{const p=x.t.split(' + ');return `<button type="button" class="dish" data-j="${j}" aria-pressed="${m.sug===x.t}"><figure class="plate dpl" data-j="${j}"></figure><b>${esc(p[0])}</b>${p.length>1?`<span>${esc(p.slice(1).join(' + '))}</span>`:''}</button>`}).join('');
+ const dr=f=>{if(f.dataset.on)return;f.dataset.on=1;drawMarmita(f,sugItems(SUG[S.pc].l[+f.dataset.j].i),100+(+f.dataset.j),true,true)};
+ const fs=document.querySelectorAll('#dishes .dpl');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){dr(e.target);io.unobserve(e.target)}}),{rootMargin:'300px'});fs.forEach(f=>io.observe(f))}else fs.forEach(dr)}
+function askEdit(j){
+ const g=SUG[S.pc],x=g.l[j];let q=document.getElementById('edq');if(q)q.remove();
+ q=document.createElement('div');q.id='edq';q.className='edq';q.setAttribute('role','dialog');q.setAttribute('aria-modal','true');q.setAttribute('aria-labelledby','edqt');
+ q.innerHTML=`<div class="edb"><figure class="plate"></figure><h3 id="edqt">Deseja editar essa sugestão?</h3><p>${esc(x.t)}</p><div class="eda"><button type="button" class="btn p" data-a="sim">Sim, quero editar</button><button type="button" class="btn g" data-a="nao">Não, ficar com ela assim</button></div><button type="button" class="edx" data-a="x" aria-label="Fechar">Voltar às sugestões</button></div>`;
+ document.body.appendChild(q);drawMarmita(q.querySelector('figure'),sugItems(x.i),200,true,true);
+ q.querySelector('[data-a=sim]').focus();q.dataset.j=j}
+function closeEdit(){const q=document.getElementById('edq');if(q)q.remove()}
+function useSug(j,edit){
+ const m=S.menus[S.act],g=SUG[S.pc],x=g.l[j];closeEdit();
+ if(edit){m.sug='';m.pc='';m.carb=m.carb2=m.prot=m.acomp=m.acomp2='';
+  x.i.forEach(n=>{const c=['carb','prot','acomp'].find(k=>M[k].includes(n));if(!c)return;const a=sel(m,c);if(c==='prot'){if(!a.length)m.prot=n}else if(sel(m,'carb').length+sel(m,'acomp').length<2)setSel(m,c,[...a,n])});
+  calc();S.cat=['prot','carb','acomp'].find(k=>!sel(m,k).length)||'prot';show('m',1,true);return}
+ m.carb=m.carb2=m.prot=m.acomp=m.acomp2='';m.sug=x.t;m.pc=g.k;calc();renderL();
+ setTimeout(()=>{if(S.scr!=='l')return;const n=(history.state&&history.state.i||0)-(S.ci||0);if(S.ci&&n>0)history.go(-n);else show('c',-1,false)},350)}
 function calc(){
  const p=P.find(x=>x.u===S.u);const t=p.v+S.ex*50+(S.buy?200:0);
  $('#lines').innerHTML=`<div class="ln"><span>${S.u} marmitas, ${p.m} cardápios</span><span>${brl(p.v)}</span></div>`+(S.ex?`<div class="ln"><span>${S.ex} cardápio${S.ex>1?'s':''} extra${S.ex>1?'s':''}</span><span>${brl(S.ex*50)}</span></div>`:'')+(S.buy?`<div class="ln"><span>Serviço de compras</span><span>${brl(200)}</span></div>`:'')+`<div class="ln"><span>Data preferida</span><span>${S.dt?fmtD(S.dt)+', '+S.tn.toLowerCase():'a combinar'}</span></div><div class="ln"><span>Porções</span><span>${S.po}</span></div>`;
  $('#tot').textContent=brl(t);$('#tot2').textContent=brl(t);$('#per').textContent='Valor do serviço, sem os ingredientes';
  $('#s2').textContent=brl(t-200);
- $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc([m.carb,m.prot,m.acomp].join(', ')):(cnt(m)?esc([m.carb,m.prot,m.acomp].filter(Boolean).join(', '))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
+ $('#ml').innerHTML=S.menus.map((m,i)=>`<div>Cardápio ${i+1}: ${done(m)?esc(mtxt(m)):(cnt(m)?esc(mtxt(m))+', o resto a definir':'a definir com a Rebeca')}</div>`).join('');
  try{const f={};FIELDS.forEach(k=>f[k]=$('#'+k).value);localStorage.setItem('rs_pedido',JSON.stringify({S,f}))}catch(_){}
  $('#dtl').textContent=S.dt?fmtD(S.dt):'Escolher data';$('#dtb').classList.toggle('has',!!S.dt);
  // até 49 marmitas: só manhã ou tarde; a partir de 50: só o dia todo
@@ -130,26 +161,40 @@ function show(s,dir,push){
  const prev=S.scr;S.scr=s;
  if(dir==null)dir=ORD.indexOf(s)>=ORD.indexOf(prev)?1:-1;
  document.querySelectorAll('#stage .scr').forEach(x=>{const on=x.dataset.s===s;x.classList.toggle('on',on);x.classList.remove('fwd','bwd');if(on){void x.offsetWidth;x.classList.add(dir>0?'fwd':'bwd')}});
- const st=s==='m'?'c':s;document.querySelectorAll('#sbar li').forEach(li=>{const i=ORD.indexOf(li.dataset.s),c=ORD.indexOf(st);li.className=li.dataset.s===st?'cur':i<c?'done':''});
- if(s==='m')renderMont();else $('#wzt').textContent=TIT[s];
+ const st=['m','o','p','l'].includes(s)?'c':s;document.querySelectorAll('#sbar li').forEach(li=>{const i=ORD.indexOf(li.dataset.s),c=ORD.indexOf(st);li.className=li.dataset.s===st?'cur':i<c?'done':''});
+ if(s==='m')renderMont();else if(s==='o'){$('#wzt').textContent=`Cardápio ${S.act+1}`}else if(s==='l'){$('#wzt').textContent=SUG[S.pc].k;renderL()}else $('#wzt').textContent=TIT[s];
+ if(s==='p')renderP();
  if(s==='c')renderGrid();
  if(s==='e')calc();
- if(push)history.pushState({g:'w',s,a:S.act},'');
+ const ix=push?((history.state&&history.state.i)||0)+1:((history.state&&history.state.i)||0);if(push)history.pushState({g:'w',s,a:S.act,c:S.pc,i:ix},'');if(s==='c')S.ci=ix;
  const top=$('#monte').getBoundingClientRect().top;if(top<0||top>innerHeight*.4)$('#monte').scrollIntoView({behavior:'smooth'});
 }
-window.__wzPop=st=>{if(st&&st.g==='w'){if(st.s==='m')S.act=st.a||0;show(st.s,null,false)}else show('q',-1,false)};
+window.__wzPop=st=>{if(st&&st.g==='w'){if(st.a!=null)S.act=st.a;if(st.c!=null)S.pc=st.c;show(st.s,null,false)}else show('q',-1,false)};
 document.addEventListener('click',e=>{
  const qb=e.target.closest('.qb');if(qb){S.u=+qb.dataset.u;syncMenus();renderQty();calc();return}
  const go=e.target.closest('#stage .go');if(go){show(go.dataset.go,1,true);return}
  const bk=e.target.closest('#stage .back');if(bk){history.back();return}
- const mc=e.target.closest('.mc[data-i]');if(mc){S.act=+mc.dataset.i;const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';show('m',1,true);return}
+ const mc=e.target.closest('.mc[data-i]');if(mc){S.act=+mc.dataset.i;show('o',1,true);return}
+ const op=e.target.closest('#stage .opt');if(op){if(op.dataset.opt==='m'){const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!sel(m,k).length)||'carb';show('m',1,true)}else show('p',1,true);return}
+ const pr=e.target.closest('#prots .prot');if(pr){S.pc=+pr.dataset.k;show('l',1,true);return}
+ const ds=e.target.closest('#dishes .dish');if(ds){askEdit(+ds.dataset.j);return}
+ const eq=e.target.closest('#edq');if(eq){const bt=e.target.closest('[data-a]');if(bt){const j=+eq.dataset.j,ac=bt.dataset.a;if(ac==='sim')useSug(j,true);else if(ac==='nao')useSug(j,false);else closeEdit()}else if(e.target===eq)closeEdit();return}
  if(e.target.closest('#exp')){S.ex=Math.min(5,S.ex+1);syncMenus();renderGrid();calc();return}
  if(e.target.closest('#exm')){S.ex=Math.max(0,S.ex-1);syncMenus();renderGrid();calc();return}
+ const sb=e.target.closest('#subs button');if(sb){S.sub[S.cat]=sb.dataset.g;renderMont();return}
  const ct=e.target.closest('#cats button');if(ct){S.cat=ct.dataset.c;renderMont();return}
- const tl=e.target.closest('#tiles .tile');if(tl){const m=S.menus[S.act];m[S.cat]=tl.dataset.o;calc();
-  const nx=['carb','prot','acomp'].find(k=>!m[k]);renderMont();if(nx&&tl.dataset.o){setTimeout(()=>{if(S.scr==='m'){S.cat=nx;renderMont()}},650)}return}
+ const tl=e.target.closest('#tiles .tile');if(tl){const m=S.menus[S.act],o=tl.dataset.o,c=S.cat;m.sug='';m.pc='';let a=sel(m,c);
+  if(!o)a=[];
+  else if(c==='prot')a=a[0]===o?[]:[o];
+  else if(a.includes(o))a=a.filter(x=>x!==o);
+  else{const out=sel(m,c==='carb'?'acomp':'carb');
+   if(a.length+out.length<2)a=[...a,o];
+   else if(a.length)a=a.length===2?[a[1],o]:[o];
+   else{mhint('A marmita leva a proteína e até 2 itens entre carboidrato e acompanhamento. Toque em um já escolhido para trocar.');return}}
+  setSel(m,c,a);calc();
+  const nx=['carb','prot','acomp'].find(k=>!sel(m,k).length);renderMont();if(nx&&o&&a.includes(o)&&c!=='prot'||nx&&o&&c==='prot'&&a.length){setTimeout(()=>{if(S.scr==='m'){S.cat=nx;renderMont()}},650)}return}
 });
-$('#mnext').onclick=()=>{if(S.act<S.menus.length-1){S.act++;const m=S.menus[S.act];S.cat=['carb','prot','acomp'].find(k=>!m[k])||'carb';history.replaceState({g:'w',s:'m',a:S.act},'');show('m',1,false)}else{show('e',1,true)}};
+$('#mnext').onclick=()=>{if(S.act<S.menus.length-1){S.act++;show('o',1,true)}else{show('e',1,true)}};
 $('#buy').onclick=()=>{S.buy=!S.buy;calc()};
 $('#fin').addEventListener('submit',async e=>{e.preventDefault();const er=$('#ferr');er.textContent='';
  const v=k=>$('#'+k).value.trim(),M=$('#fin').dataset.m;
@@ -224,3 +269,4 @@ addEventListener('resize',draw);draw();new IntersectionObserver(e=>e[0].isInters
 const pos=()=>{const W=im.clientWidth,H=im.clientHeight;if(!W)return;const s=Math.max(W/941,H/1672),py=parseFloat(getComputedStyle(im).objectPosition.split(' ')[1])/100||.2;
 const ox=(W-941*s)/2,oy=(H-1672*s)*py;const mb=matchMedia('(max-width:760px)').matches;l.style.width=(mb?290:330)*s+'px';l.style.left=ox+(mb?14:20)*s+'px';l.style.top=oy+415*s+'px'};
 pos();addEventListener('resize',pos);im.complete||im.addEventListener('load',pos)})();
+try{const fm=document.getElementById('oim');if(fm&&window.drawMarmita)drawMarmita(fm,{carb:'Arroz branco',prot:'Frango grelhado',acomp:'Brócolis no vapor'},301,true,true)}catch(_){}
