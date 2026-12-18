@@ -69,6 +69,7 @@ const SL={'Arroz branco':'arroz-branco','Arroz integral':'arroz-integral','Batat
 Object.assign(SL,SLX);window.FOODIMG=n=>`img/pratos/${SL[n]}.webp`;window.FOODCUT=n=>`img/pratos/p/${SL[n]}.webp`;
 const S={u:20,ex:0,buy:false,act:0,menus:[],dt:'',tn:'Manhã',po:'Individuais',cat:'carb',sub:{},scr:'q',pc:0};
 try{const sv=JSON.parse(localStorage.getItem('rs_pedido')||'null');if(sv&&sv.S)Object.assign(S,sv.S);if(sv&&sv.f)for(const k in sv.f){const el=$('#'+k);if(el)el.value=sv.f[k]}}catch(_){}
+let T0=0;try{const sv0=JSON.parse(localStorage.getItem('rs_pedido')||'null');T0=Math.max(+(sv0&&sv0.ts)||0,+localStorage.getItem('rs_away')||0)}catch(_){}
 S.scr='q';delete S.sent;
 try{const qu=+new URLSearchParams(location.search).get('u');if(P.some(p=>p.u===qu))S.u=qu}catch(_){}
 const nMenus=()=>P.find(p=>p.u===S.u).m+S.ex;
@@ -147,7 +148,7 @@ function calc(){
  const msig=JSON.stringify(S.menus);if(msig!==calc.ms){calc.ms=msig;
   $('#ml').innerHTML=S.menus.map((m,i)=>`<div class="mi"><b>Cardápio ${i+1}</b><span>${done(m)?esc(mtxt(m)):(cnt(m)?esc(mtxt(m))+', o resto a definir':'a definir com a Rebeca')}</span>${m.sug||cnt(m)?`<figure class="plate mn" data-i="${i}"></figure>`:''}</div>`).join('');
   document.querySelectorAll('#ml .plate.mn').forEach(f=>{const m=S.menus[+f.dataset.i],sx=m.sug&&findSug(m.sug);try{if(sx)drawMarmita(f,sugItems(sx.i),300+(+f.dataset.i),true,true);else if(m.sug){f.classList.add('chef');f.innerHTML=CHEFIC}else drawMarmita(f,m,300+(+f.dataset.i),true,true)}catch(_){}})}
- try{const f={};FIELDS.forEach(k=>f[k]=$('#'+k).value);localStorage.setItem('rs_pedido',JSON.stringify({S,f}))}catch(_){}
+ try{const f={};FIELDS.forEach(k=>f[k]=$('#'+k).value);localStorage.setItem('rs_pedido',JSON.stringify({S,f,ts:Date.now()}))}catch(_){}
  $('#dtl').textContent=S.dt?fmtD(S.dt):'Escolher data';$('#dtb').classList.toggle('has',!!S.dt);
  // até 49 marmitas: só manhã ou tarde; a partir de 50: só o dia todo
  let lost=false;if(S.dt&&cheio(S.dt)){S.dt='';lost=true;$('#dtl').textContent='Escolher data';$('#dtb').classList.remove('has')}
@@ -253,6 +254,29 @@ $('#cep').addEventListener('input',async e=>{
 });
 
 syncMenus();renderQty();calc();show('q',1,false);
+
+/* pedido inacabado: ao voltar depois de mais de 3 minutos fora, pergunta se continua ou recomeça */
+(()=>{
+const AWAY=180000,KA='rs_away';
+document.body.insertAdjacentHTML('beforeend',`<div class="rs" id="rs" aria-hidden="true"><div class="rs-bg"></div><div class="rs-p" role="alertdialog" aria-modal="true" aria-labelledby="rst"><h3 id="rst">Você não terminou de montar o último pedido.</h3><p>Suas marmitas continuam como você deixou. Quer seguir daqui ou começar um pedido novo?</p><div class="rs-b"><button type="button" class="rs-go">Continuar</button><button type="button" class="rs-new">Recomeçar</button></div></div></div>`);
+let open=false;
+const progress=()=>!S.sent&&S.menus.some(m=>cnt(m)>0||m.sug);
+let first=true;const lastSeen=()=>{let t=0;try{t=+localStorage.getItem(KA)||0}catch(_){}if(first){first=false;return Math.max(t,T0)}return t};
+const mark=()=>{try{localStorage.setItem(KA,String(Date.now()))}catch(_){}};
+const clr=()=>{try{localStorage.removeItem(KA)}catch(_){}};
+const hide=()=>{open=false;$('#rs').classList.remove('o');$('#rs').setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock')};
+const showRs=()=>{if(open)return;open=true;$('#rs').classList.add('o');$('#rs').setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');setTimeout(()=>$('.rs-go').focus({preventScroll:true}),60)};
+const check=()=>{const t=lastSeen();clr();if(open||!progress())return;if(t&&Date.now()-t>AWAY)showRs()};
+$('.rs-go').onclick=()=>{hide();if(S.scr==='q')show('c',1,true)};
+$('.rs-new').onclick=()=>{
+ const u=+new URLSearchParams(location.search).get('u');
+ S.menus=[];S.ex=0;S.buy=false;S.act=0;S.dt='';S.tn='Manhã';S.po='Individuais';S.cat='carb';S.sub={};S.pc=0;S.u=P.some(p=>p.u===u)?u:20;
+ syncMenus();renderQty();calc();hide();show('q',-1,false);
+};
+document.addEventListener('visibilitychange',()=>{document.hidden?mark():check()});
+addEventListener('pagehide',mark);
+check();
+})();
 }
 const top=$('#top');const onS=()=>top&&top.classList.toggle('s',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
