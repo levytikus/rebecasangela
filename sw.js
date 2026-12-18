@@ -6,7 +6,6 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: 'Novo pedido', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Novo pedido', {
     body: d.body || 'Abra o painel para ver os detalhes.',
-    icon: 'img/notif-192.png',
     badge: 'img/badge-96.png',
     tag: d.tag || 'pedido',
     renotify: true,
