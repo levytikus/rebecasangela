@@ -174,7 +174,7 @@ function show(s,dir,push){
 }
 window.__wzPop=st=>{if(st&&st.g==='w'){if(st.a!=null)S.act=st.a;if(st.c!=null)S.pc=st.c;show(st.s,null,false)}else show('q',-1,false)};
 document.addEventListener('click',e=>{
- const qb=e.target.closest('.qb');if(qb){S.u=+qb.dataset.u;syncMenus();renderQty();calc();return}
+ const qb=e.target.closest('.qb');if(qb){S.u=+qb.dataset.u;syncMenus();renderQty();calc();askQty();return}
  const go=e.target.closest('#stage .go');if(go){show(go.dataset.go,1,true);return}
  const bk=e.target.closest('#stage .back');if(bk){history.back();return}
  const mc=e.target.closest('.mc[data-i]');if(mc){S.act=+mc.dataset.i;show('o',1,true);return}
@@ -255,6 +255,13 @@ $('#cep').addEventListener('input',async e=>{
 
 syncMenus();renderQty();calc();show('q',1,false);
 
+/* confirmação ao escolher a quantidade */
+document.body.insertAdjacentHTML('beforeend',`<div class="rs" id="rq" aria-hidden="true"><div class="rs-bg"></div><div class="rs-p" role="alertdialog" aria-modal="true"><h3 id="rqt"></h3><p id="rqp"></p><div class="rs-b"><button type="button" class="rs-go" id="rq-go">Avançar</button><button type="button" class="rs-new" id="rq-ch">Mudar quantidade</button></div></div></div>`);
+function rqHide(){$('#rq').classList.remove('o');$('#rq').setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock')}
+function askQty(){const p=P.find(x=>x.u===S.u);if(!p)return;$('#rqt').textContent=p.u+' marmitas, '+brl(p.v);$('#rqp').textContent='São '+p.m+' cardápios diferentes, que você monta na próxima etapa. Quer avançar?';$('#rq').classList.add('o');$('#rq').setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');setTimeout(()=>$('#rq-go').focus({preventScroll:true}),60)}
+$('#rq-go').onclick=()=>{rqHide();show('c',1,true)};
+$('#rq-ch').onclick=rqHide;
+$('#rq .rs-bg').onclick=rqHide;
 /* pedido inacabado: ao voltar depois de mais de 3 minutos fora, pergunta se continua ou recomeça */
 (()=>{
 const AWAY=180000,KA='rs_away';
@@ -265,10 +272,10 @@ let first=true;const lastSeen=()=>{let t=0;try{t=+localStorage.getItem(KA)||0}ca
 const mark=()=>{try{localStorage.setItem(KA,String(Date.now()))}catch(_){}};
 const clr=()=>{try{localStorage.removeItem(KA)}catch(_){}};
 const hide=()=>{open=false;$('#rs').classList.remove('o');$('#rs').setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock')};
-const showRs=()=>{if(open)return;open=true;$('#rs').classList.add('o');$('#rs').setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');setTimeout(()=>$('.rs-go').focus({preventScroll:true}),60)};
+const showRs=()=>{if(open)return;open=true;$('#rs').classList.add('o');$('#rs').setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');setTimeout(()=>$('#rs .rs-go').focus({preventScroll:true}),60)};
 const check=()=>{const t=lastSeen();clr();if(open||!progress())return;if(t&&Date.now()-t>AWAY)showRs()};
-$('.rs-go').onclick=()=>{hide();if(S.scr==='q')show('c',1,true)};
-$('.rs-new').onclick=()=>{
+$('#rs .rs-go').onclick=()=>{hide();if(S.scr==='q')show('c',1,true)};
+$('#rs .rs-new').onclick=()=>{
  const u=+new URLSearchParams(location.search).get('u');
  S.menus=[];S.ex=0;S.buy=false;S.act=0;S.dt='';S.tn='Manhã';S.po='Individuais';S.cat='carb';S.sub={};S.pc=0;S.u=P.some(p=>p.u===u)?u:20;
  syncMenus();renderQty();calc();hide();show('q',-1,false);
