@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#371014">
 <link rel="manifest" href="painel.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/painel-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/painel-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/painel-192.png">
 <link rel="apple-touch-icon" href="img/app-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -57,6 +57,35 @@ body{padding-bottom:0}
 .nt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:16px 0 4px;padding:16px 18px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line)}
 .nt-t{display:flex;flex-direction:column;gap:3px;max-width:560px;font:500 14.5px/1.5 Figtree,sans-serif;color:var(--mut)}.nt-t b{font:600 18px "Cormorant Garamond",serif;color:var(--ink)}
 .nt-b{display:flex;flex-wrap:wrap;gap:8px}.nt-b button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:600 14px Figtree,sans-serif;color:var(--coD);cursor:pointer}.nt-b button.on{background:var(--olD);border-color:var(--olD);color:#F6ECDF}
+
+.rv-p{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.rv-p button{min-height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:600 14px Figtree,sans-serif;color:var(--mut);cursor:pointer}
+.rv-p button[aria-pressed=true]{background:var(--olD);border-color:var(--olD);color:#F6ECDF}
+.rv-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.rv-c{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0}
+.rv-c.w{grid-column:1/-1}
+.rv-c h2{font:500 22px "Cormorant Garamond",serif;margin:0 0 2px;color:var(--ink)}
+.rv-c>p{margin:0 0 14px;color:var(--mut);font-size:13.5px}
+.rv-e{color:var(--mut);font-size:14px;margin:4px 0 0}
+.hb{display:grid;gap:11px}
+.hb-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.hb-l{grid-column:1/-1;font:500 14.5px/1.3 Figtree,sans-serif;color:var(--ink)}
+.hb-t{height:8px;border-radius:99px;background:var(--bg);overflow:hidden}.hb-t i{display:block;height:100%;border-radius:99px;background:var(--olD)}.hb-t i.t{background:var(--co)}
+.hb-r b{font:600 14px Figtree,sans-serif;color:var(--coD);min-width:2ch;text-align:right}
+.vb{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:6px}
+.vb-c{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.vb-c b{font:600 12px Figtree,sans-serif;color:var(--coD);white-space:nowrap}
+.vb-c i{display:block;width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:var(--olD);min-height:3px}.vb-c i.t{background:var(--co)}
+.vb-c span{font:600 12.5px Figtree,sans-serif;color:var(--mut)}
+.vb.sm{height:120px;gap:6px}
+.stk{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--bg)}
+.stk i{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13.5px;color:var(--mut)}.lg span{display:inline-flex;align-items:center;gap:6px}.lg em{width:10px;height:10px;border-radius:3px;display:inline-block}
+.rl{display:grid;gap:0}
+.rl>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}.rl>div:first-child{border-top:0;padding-top:0}
+.rl small{display:block;color:var(--mut);font-size:13px}.rl b{font-weight:600;white-space:nowrap;color:var(--coD)}
+.rv-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:760px){.rv-g{grid-template-columns:minmax(0,1fr)}.rv-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nt[hidden]{display:none}.nt.ok{border-color:var(--ol)}.pn-r{display:flex;align-items:center;gap:4px}.pn-top .pn-m{width:44px;padding:0;display:inline-grid;place-items:center}.pn-top .pn-m[hidden]{display:none}.nt[data-menu="1"]{display:none}.nt[data-menu="1"].open{display:flex;position:fixed;top:72px;left:16px;right:16px;z-index:60;margin:0;box-shadow:0 18px 40px -18px rgba(40,10,13,.45)}
 
 .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin:14px 0 4px}
@@ -133,12 +162,13 @@ body{padding-bottom:0}
  <section id="app" hidden>
   <h1 style="font-size:clamp(30px,4vw,42px)" id="ttl">Pedidos</h1>
   <div class="nt" id="nt" hidden><div class="nt-t"><b id="ntt"></b><span id="ntd"></span></div><div class="nt-b" id="ntb"></div></div>
-  <div class="tabs" role="tablist"><button type="button" data-v="ped" aria-pressed="true">Pedidos</button><button type="button" data-v="ag" aria-pressed="false">Agenda</button></div>
+  <div class="tabs" role="tablist"><button type="button" data-v="ped" aria-pressed="true">Pedidos</button><button type="button" data-v="res" aria-pressed="false">Resumo</button><button type="button" data-v="ag" aria-pressed="false">Agenda</button></div>
   <div id="vped">
   <div class="kpis" id="kpis"></div>
   <div class="flt" id="flt"></div>
   <div class="list" id="list"></div>
   </div>
+  <div id="vres" hidden></div>
   <div id="vag" hidden>
   <details class="agfx" id="agfx"><summary>Folgas fixas da semana</summary><p>Marque o turno que fica bloqueado toda semana. Ele some do site em todas as datas daquele dia.</p><div id="fx"></div></details>
   <div class="agh"><button type="button" id="agp" aria-label="Mês anterior">‹</button><b id="agm"></b><span style="display:flex;gap:8px"><button type="button" class="hj" id="agh">Hoje</button><button type="button" id="agn" aria-label="Próximo mês">›</button></span></div>
@@ -183,7 +213,7 @@ function render(){
   ${p.data_preferida&&p.status!=='cancelado'?`<div class="ag"><span>${p.libera_agenda?'Data e turno liberados para outros clientes':'Data e turno bloqueados na agenda'}</span><button type="button" class="agb" data-id="${esc(p.id)}">${p.libera_agenda?'Bloquear de novo':'Liberar data'}</button></div>`:''}
   <div class="acts">${Object.keys(ST).map(s=>`<button type="button" data-id="${esc(p.id)}" data-s="${s}" aria-pressed="${p.status===s}">${ST[s]}</button>`).join('')}</div></article>`}).join(''):'<p class="empty">Nenhum pedido aqui por enquanto.</p>';
 }
-async function load(){try{const j=await call('GET');P=j.pedidos||[];BL=j.bloqueios||[];SEM=(j.semanais||[]).map(w=>({dia:Number(w.dia),t:w.t}));render();if(vw==='ag')renderAg()}catch(e){$('#list').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
+async function load(){try{const j=await call('GET');P=j.pedidos||[];BL=j.bloqueios||[];SEM=(j.semanais||[]).map(w=>({dia:Number(w.dia),t:w.t}));render();if(vw==='ag')renderAg();if(vw==='res')renderRes()}catch(e){$('#list').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
 async function start(){const {data}=await sb.auth.getSession();tok=data.session?.access_token||null;
  const troca=NOVO||!!data.session?.user?.user_metadata?.trocar_senha;
  $('#login').hidden=!!tok;$('#pw').hidden=!(tok&&troca);$('#app').hidden=!tok||troca;$('#out').hidden=!tok;$('#menu').hidden=!tok;
@@ -225,8 +255,76 @@ function renderAg(){renderFx();
   return passado&&!b?'':`<div class="agt"><div><b>${t==='Dia inteiro'?'Dia todo':t}</b><small>${sub}</small></div><button type="button" class="agf${b?' on':''}" data-t="${t}">${b?'Desbloquear':'Bloquear'}</button></div>`}).join('');
  $('#agdet').innerHTML=`<h3>${cap(sd.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}</h3>${rows||'<p class="empty" style="margin:0">Nada marcado neste dia.</p>'}`;
 }
-function setV(v){vw=v;$('#vped').hidden=v!=='ped';$('#vag').hidden=v!=='ag';$('#ttl').textContent=v==='ag'?'Agenda':'Pedidos';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='ag')renderAg()}
+
+// Resumo: números e gráficos calculados a partir dos pedidos
+let RP='mes';
+const RPL=[['mes','Este mês'],['90','3 meses'],['tudo','Tudo']];
+const MESN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const mil=v=>v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':String(Math.round(v));
+const FECH=['sinal_pago','confirmado','concluido'];
+const dtLocal=d=>{const m=String(d||'').slice(0,10).split('-');return m.length===3?new Date(+m[0],+m[1]-1,+m[2]):null};
+const cnt=(arr,k)=>arr.reduce((m,x)=>{const v=k(x);if(v)m.set(v,(m.get(v)||0)+1);return m},new Map());
+const topN=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n);
+const hb=(rows,fmt)=>{if(!rows.length)return '<p class="rv-e">Ainda sem dados neste período.</p>';const mx=Math.max(...rows.map(r=>r[1]));return '<div class="hb">'+rows.map(([l,v],i)=>`<div class="hb-r"><span class="hb-l">${esc(l)}</span><span class="hb-t"><i class="${i===0?'t':''}" style="width:${Math.max(4,v/mx*100)}%"></i></span><b>${fmt?fmt(v):v}</b></div>`).join('')+'</div>'};
+const vb=(cols,cls,fmt)=>{const mx=Math.max(1,...cols.map(c=>c[1]));const hi=cols.findIndex(c=>c[1]===mx&&mx>0);return `<div class="vb ${cls||''}">`+cols.map(([l,v],i)=>`<div class="vb-c"><b>${v?(fmt?fmt(v):v):''}</b><i class="${i===hi?'t':''}" style="height:${v?Math.max(4,v/mx*78):2}%"></i><span>${l}</span></div>`).join('')+'</div>'};
+const card=(t,sub,body,w)=>`<section class="rv-c${w?' w':''}"><h2>${t}</h2>${sub?`<p>${sub}</p>`:'<p></p>'}${body}</section>`;
+function renderRes(){
+ const now=new Date(),h0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const ini=RP==='mes'?new Date(now.getFullYear(),now.getMonth(),1):RP==='90'?new Date(now.getTime()-90*864e5):new Date(0);
+ const T=P.filter(p=>new Date(p.criado_em)>=ini);
+ const A=T.filter(p=>p.status!=='cancelado');
+ const F=A.filter(p=>FECH.includes(p.status));
+ const fat=F.reduce((s,p)=>s+Number(p.total||0),0),marm=F.reduce((s,p)=>s+(parseInt(p.pacote)||0),0);
+ const conv=T.length?Math.round(F.length/T.length*100):0;
+ const cards=A.flatMap(p=>p.cardapios||[]);
+ const sug=cards.filter(m=>m.sug),mon=cards.filter(m=>!m.sug);
+ const pct=cards.length?Math.round(sug.length/cards.length*100):0;
+ const comp=A.length?Math.round(A.filter(p=>p.servico_compras).length/A.length*100):0;
+ // faturamento dos últimos 6 meses
+ const m6=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);m6.push([MESN[d.getMonth()],P.filter(p=>FECH.includes(p.status)&&(c=>c.getFullYear()===d.getFullYear()&&c.getMonth()===d.getMonth())(new Date(p.criado_em))).reduce((s,p)=>s+Number(p.total||0),0)])}
+ // atendimentos por dia da semana
+ const dw=[0,0,0,0,0,0,0];A.forEach(p=>{const d=dtLocal(p.data_preferida);if(d)dw[d.getDay()]++});
+ const DWL=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+ // clientes
+ const key=p=>String(p.telefone||'').replace(/\D/g,'')||String(p.email||'').toLowerCase();
+ const cl=new Map();P.filter(p=>p.status!=='cancelado').forEach(p=>{const k=key(p);if(!k)return;const c=cl.get(k)||{n:0,t:0,nome:p.nome};c.n++;if(FECH.includes(p.status))c.t+=Number(p.total||0);cl.set(k,c)});
+ const volta=[...cl.values()].filter(c=>c.n>1).sort((a,b)=>b.n-a.n||b.t-a.t);
+ // próximos atendimentos
+ const prox=P.filter(p=>p.data_preferida&&!['cancelado','concluido'].includes(p.status)).map(p=>({p,d:dtLocal(p.data_preferida)})).filter(x=>x.d&&x.d>=h0).sort((a,b)=>a.d-b.d).slice(0,5);
+ // atenção
+ const ag24=P.filter(p=>p.status==='aguardando_pagamento'&&now-new Date(p.criado_em)>864e5).length;
+ const conf=P.filter(p=>p.status==='sinal_pago').length;
+ const longe=P.filter(p=>!['cancelado','concluido'].includes(p.status)&&+p.distancia_km>20).length;
+ const sem=P.filter(p=>!['cancelado','concluido'].includes(p.status)&&!p.data_preferida).length;
+ const at=[];if(conf)at.push([`${conf} pedido(s) com sinal pago esperando sua confirmação`,'Pedidos']);if(ag24)at.push([`${ag24} pedido(s) sem sinal há mais de 24 horas`,'Pedidos']);if(longe)at.push([`${longe} pedido(s) acima de 20 km, combinar deslocamento`,'Pedidos']);if(sem)at.push([`${sem} pedido(s) sem data definida`,'Pedidos']);
+ // funil
+ const FS=[['concluido','Concluído','#C4AE95'],['confirmado','Confirmado','#371014'],['sinal_pago','Sinal pago','#54522F'],['aguardando_pagamento','Aguardando sinal','#CCA957'],['cancelado','Cancelado','#B5483E']];
+ const fs=FS.map(([k,l,c])=>[l,c,T.filter(p=>p.status===k).length]).filter(x=>x[2]);
+ const tot=fs.reduce((s,x)=>s+x[2],0);
+ const prot=topN(cnt(cards,m=>m.prot),6),carb=topN(cnt(cards.flatMap(m=>[m.carb,m.carb2].filter(Boolean)),x=>x),5),acomp=topN(cnt(cards.flatMap(m=>[m.acomp,m.acomp2].filter(Boolean)),x=>x),6),sg=topN(cnt(sug,m=>m.sug),5);
+ const pac=[...cnt(A,p=>String(p.pacote||'')).entries()].sort((a,b)=>a[0]-b[0]).map(([k,v])=>[k+' marmitas',v]);
+ const turno=topN(cnt(A,p=>p.turno),4),bair=topN(cnt(A,p=>String(p.bairro||'').trim()),5);
+ const kp=(b,s,c)=>`<div class="kpi${c?' hl':''}"><b>${b}</b><span>${s}</span></div>`;
+ $('#vres').innerHTML=`<div class="rv-p">${RPL.map(([k,l])=>`<button type="button" data-p="${k}" aria-pressed="${RP===k}">${l}</button>`).join('')}</div>
+ <div class="rv-k">${kp(brl(fat).replace(',00',''),'fechado no período',1)}${kp(F.length,'pedidos fechados')}${kp(marm,'marmitas a preparar')}${kp(F.length?brl(fat/F.length).replace(',00',''):'R$ 0','valor médio por pedido')}</div>
+ <div class="rv-g">
+ ${card('Atenção agora','O que está esperando por você.',at.length?`<div class="rl">${at.map(a=>`<div><span>${a[0]}</span></div>`).join('')}</div>`:'<p class="rv-e">Tudo em dia, nada pendente.</p>')}
+ ${card('Próximos atendimentos','Os cinco mais perto de hoje.',prox.length?`<div class="rl">${prox.map(({p,d})=>`<div><span>${DWL[d.getDay()]} ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}, ${esc(String(p.turno||'').toLowerCase())}<small>${esc(p.nome)}, ${esc(p.pacote)} marmitas</small></span><b>${esc(ST[p.status]||p.status)}</b></div>`).join('')}</div>`:'<p class="rv-e">Nenhum atendimento marcado pela frente.</p>')}
+ ${card('Faturamento por mês','Em reais, só pedidos com sinal pago, nos últimos 6 meses.',vb(m6,'',mil),1)}
+ ${card('Proteínas mais pedidas','Em quantos cardápios cada uma entrou.',hb(prot))}
+ ${card('Carboidratos mais pedidos','',hb(carb))}
+ ${card('Acompanhamentos mais pedidos','Legumes, saladas e outros.',hb(acomp))}
+ ${card('Sugestões da Chef mais escolhidas',cards.length?pct+'% dos cardápios vieram das sugestões, '+(100-pct)+'% foram montados pelo cliente.':'',hb(sg))}
+ ${card('Tamanho do pacote','Quantas vezes cada tamanho foi escolhido.',hb(pac))}
+ ${card('Dias de atendimento','Em que dia da semana os clientes mais marcam.',vb(DWL.map((l,i)=>[l,dw[i]]),'sm'))}
+ ${card('Turnos','',hb(turno))}
+ ${card('Bairros com mais pedidos','',hb(bair))}
+ ${card('Situação dos pedidos',tot?`${conv}% dos pedidos do período chegaram a pagar o sinal.`:'',tot?`<div class="stk">${fs.map(x=>`<i style="width:${x[2]/tot*100}%;background:${x[1]}"></i>`).join('')}</div><div class="lg">${fs.map(x=>`<span><em style="background:${x[1]}"></em>${x[0]} ${x[2]}</span>`).join('')}</div>`:'<p class="rv-e">Ainda sem pedidos neste período.</p>')}
+ ${card('Clientes que voltam',volta.length?`${volta.length} cliente(s) já pediram mais de uma vez. Compras pela chef: ${comp}% dos pedidos.`:`Compras pela chef: ${comp}% dos pedidos.`,volta.length?`<div class="rl">${volta.slice(0,5).map(c=>`<div><span>${esc(c.nome)}</span><b>${c.n} pedidos</b></div>`).join('')}</div>`:'<p class="rv-e">Quando um cliente repetir o pedido, ele aparece aqui.</p>')}
+ </div>`}
+function setV(v){vw=v;$('#vped').hidden=v!=='ped';$('#vag').hidden=v!=='ag';$('#vres').hidden=v!=='res';$('#ttl').textContent=v==='ag'?'Agenda':v==='res'?'Resumo':'Pedidos';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='ag')renderAg();if(v==='res')renderRes()}
 document.addEventListener('click',async e=>{
+ if(e.target.closest('.rv-p button')){RP=e.target.closest('.rv-p button').dataset.p;renderRes();return}
  if(e.target.closest('#menu')){const o=$('#nt').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(o));return}
  if($('#nt').classList.contains('open')&&(!e.target.closest('#nt')||e.target.closest('#nt button')))setTimeout(ntClose,0);
  const tb=e.target.closest('.tabs button');if(tb){setV(tb.dataset.v);return}
