@@ -472,7 +472,7 @@ document.addEventListener('click',async e=>{
  const rp=e.target.closest('#rvp button');if(rp){RP=rp.dataset.p;renderRes();return}
  if(e.target.closest('.at')){flt='abertos';setV('ped');render();scrollTo({top:0,behavior:'smooth'});return}
  if(e.target.closest('#menu')){const o=$('#mn').hidden;ntClose();if(o){$('#mnapps').textContent=standalone?'Você já está no app':mobile?'Instalar no celular':'Como instalar no celular';$('#mnnts').textContent=$('#nt').classList.contains('ok')?'Ativadas neste aparelho':'Desligadas neste aparelho'}$('#mn').hidden=!o;$('#menu').setAttribute('aria-expanded',String(o));return}
- if(e.target.closest('#mnapp')){mnClose();wlShow();return}
+ if(e.target.closest('#mnapp')){mnClose();wlMenu=true;wlShow();return}
  if(e.target.closest('#mnnt')){mnClose();if($('#nt').dataset.menu==='1'){$('#nt').classList.add('open');$('#menu').setAttribute('aria-expanded','true')}else{$('#nt').scrollIntoView({behavior:'smooth',block:'center'})}return}
  if(!$('#mn').hidden&&!e.target.closest('#mn'))mnClose();
  if($('#nt').classList.contains('open')&&(!e.target.closest('#nt')||e.target.closest('#nt button')))setTimeout(ntClose,0);
@@ -516,23 +516,25 @@ const TIPOS=[['pedido','Pedido novo','Quando um cliente finaliza um pedido.',tru
 let NP={pedido:true};try{Object.assign(NP,JSON.parse(localStorage.getItem('rs_np')||'{}'));NP.pedido=true}catch(_){}
 const saveNP=()=>{try{localStorage.setItem('rs_np',JSON.stringify(NP))}catch(_){}call('POST',{acao:'push_prefs',prefs:NP}).catch(()=>{})};
 document.body.insertAdjacentHTML('beforeend',`<div class="wl" id="wl" aria-hidden="true"><div class="wl-bg"></div><div class="wl-p" role="dialog" aria-modal="true" aria-labelledby="wlt"><div id="wlc"></div></div></div>`);
-let wlOpen=false,wlMode='wl',dip=null,inst=false;
+let wlMenu=false,wlOpen=false,wlMode='wl',dip=null,inst=false;
 addEventListener('appinstalled',()=>{inst=true;dip=null;if(wlOpen&&wlMode==='wl')drawWl()});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(wlOpen)drawWl()});
-function wlHide(){wlOpen=false;$('#wl').classList.remove('o');$('#wl').setAttribute('aria-hidden','true')}
+function wlHide(){wlOpen=false;wlMenu=false;$('#wl').classList.remove('o');$('#wl').setAttribute('aria-hidden','true')}
 function wlShow(){wlOpen=true;wlMode='wl';drawWl();$('#wl').classList.add('o');$('#wl').setAttribute('aria-hidden','false')}
 async function drawWl(){
  const granted='Notification' in window&&Notification.permission==='granted';
  let steps='',btns='';
- if(mobile&&!standalone&&inst){steps='<li>O app "Pedidos" já está na sua tela inicial.</li><li>Feche esta página e abra o app pelo ícone.</li><li>Dentro do app, toque em "Ligar notificações".</li>'}
+ if(mobile&&!standalone&&!inst&&!dip&&navigator.getInstalledRelatedApps){try{const r=await navigator.getInstalledRelatedApps();if(r&&r.length)inst='ja'}catch(_){}}
+ if(mobile&&!standalone&&inst==='ja'){steps='<li>Abra o app "Pedidos" pelo ícone na tela inicial do celular.</li><li>Dentro dele, ligue as notificações pelo menu.</li>'}
+ else if(mobile&&!standalone&&inst){steps='<li>O app "Pedidos" já está na sua tela inicial.</li><li>Feche esta página e abra o app pelo ícone.</li><li>Dentro do app, toque em "Ligar notificações".</li>'}
  else if(mobile&&!standalone){
   if(isIOS)steps='<li>Abra esta página no Safari.</li><li>Toque em Compartilhar (o quadrado com a seta).</li><li>Escolha "Adicionar à Tela de Início".</li><li>Abra o app "Pedidos" pelo ícone e ligue as notificações.</li>';
   else if(dip)btns='<button type="button" class="pri" id="wlins">Baixar o app</button>';
   else steps='<li>Abra o menu do navegador (três pontinhos).</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li><li>Abra o app "Pedidos" e ligue as notificações.</li>';
  }else if(!mobile&&!standalone){steps='<li>No celular, abra rebecasangela.com/painel.html no Chrome (Android) ou no Safari (iPhone).</li><li>Entre com o seu e-mail e senha.</li><li>Toque no menu e em "Aplicativo" para instalar.</li>'}
  if(standalone&&!granted)btns='<button type="button" class="pri" id="wlon">Ligar notificações</button>';
- const tt=standalone?(granted?'Você já está no app':'Ligue as notificações'):inst?'App instalado':!mobile?'Instale no celular':'Baixe o app e ligue as notificações',tp=standalone&&granted?'O app "Pedidos" está instalado neste aparelho e os avisos de pedido novo estão ligados.':'Assim você recebe um aviso no celular a cada pedido novo, mesmo com o app fechado.';
- $('#wlc').innerHTML=`<h3 id="wlt">${tt}</h3><p>${tp}</p>${steps?'<ol>'+steps+'</ol>':''}<div class="wl-b">${btns}<button type="button" class="sec" id="wlno">${standalone&&granted||!mobile?'Fechar':'Agora não'}</button></div>`}
+ const tt=standalone?(granted?'Você já está no app':'Ligue as notificações'):inst==='ja'?'O app já está instalado':inst?'App instalado':!mobile?'Instale no celular':'Baixe o app e ligue as notificações',tp=standalone&&granted?'O app "Pedidos" está instalado neste aparelho e os avisos de pedido novo estão ligados.':'Assim você recebe um aviso no celular a cada pedido novo, mesmo com o app fechado.';
+ $('#wlc').innerHTML=`<h3 id="wlt">${tt}</h3><p>${tp}</p>${steps?'<ol>'+steps+'</ol>':''}<div class="wl-b">${btns}<button type="button" class="sec" id="wlno">${standalone&&granted||!mobile||wlMenu?'Fechar':'Agora não'}</button></div>`}
 async function wlCheck(){
  if(!tok)return;
  let active=false;try{const sub=swReg&&await swReg.pushManager.getSubscription();active=!!sub&&Notification.permission==='granted'}catch(_){}
