@@ -324,7 +324,11 @@ const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2});
 const ST={aguardando_pagamento:'Aguardando sinal',sinal_pago:'Sinal pago',confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado'};
 const FL=[['abertos','Em aberto'],['aguardando_pagamento','Aguardando sinal'],['sinal_pago','Sinal pago'],['confirmado','Confirmados'],['todos','Todos']];
 let P=[],flt='abertos',tok=null;
-async function call(method,body){const r=await fetch(API,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,apikey:KEY},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||'Falha de conexão');return j}
+async function call(method,body,again){const r=await fetch(API,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,apikey:KEY},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));
+ if(r.status===401){if(!again){try{const {data}=await sb.auth.refreshSession();if(data&&data.session){tok=data.session.access_token;return call(method,body,true)}}catch(_){}}
+  try{await sb.auth.signOut({scope:'local'})}catch(_){}try{Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k))}catch(_){}
+  tok=null;await start();$('#lmsg').textContent='Sua sessão expirou. Entre de novo com seu e-mail e senha.';throw new Error('Entre de novo.')}
+ if(!r.ok)throw new Error(j.erro||'Falha de conexão');return j}
 const brl0=v=>'R$ '+Math.round(Number(v)||0).toLocaleString('pt-BR');
 const DWS=['dom','seg','ter','qua','qui','sex','sáb'],MES3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MESF=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const dLoc=d=>{const m=String(d||'').slice(0,10).split('-');return m.length===3?new Date(+m[0],+m[1]-1,+m[2]):null};
@@ -499,7 +503,7 @@ function ntClose(){$('#nt').classList.remove('open');$('#menu').setAttribute('ar
 function setNT(t,d,btns,ok){$('#nt').hidden=false;$('#nt').classList.toggle('ok',!!ok);$('#nt').dataset.menu=ok?'1':'';if(!ok)ntClose();$('#ntt').textContent=t;$('#ntd').textContent=d;$('#ntb').innerHTML=btns.map(([id,l,on])=>`<button type="button" id="${id}"${on?' class="on"':''}>${l}</button>`).join('')}
 async function notifUI(){if(!tok)return;try{await notifUI0()}finally{typeof wlCheck==='function'&&wlCheck()}}
 async function notifUI0(){
- if(isIOS&&!standalone){setNT('Instale o app no iPhone','Para receber o aviso de cada pedido novo, abra esta página no Safari, toque em Compartilhar (o quadrado com a seta) e escolha "Adicionar à Tela de Início". Depois abra o app "Pedidos" pelo ícone e ative as notificações aqui.',[]);return}
+ if(isIOS&&!standalone){setNT('Instale o app no iPhone','Toque em Compartilhar (o quadrado com a seta para cima: no Safari fica embaixo, no Chrome fica ao lado do endereço), role e escolha "Adicionar à Tela de Início". Depois abra o app "Pedidos" pelo ícone, entre com seu e-mail e senha e ative as notificações pelo menu.',[]);return}
  if(!('PushManager' in window)||!swReg){setNT('Notificações indisponíveis neste navegador','Use o Safari no iPhone (com o app instalado na Tela de Início) ou o Chrome no Android ou no computador.',[]);return}
  const sub=await swReg.pushManager.getSubscription();
  if(sub&&Notification.permission==='granted'){setNT('Notificações ativadas neste aparelho','A cada pedido novo chega um aviso, mesmo com o app fechado.',[['ntop','Opções'],['ntt1','Enviar teste'],['ntoff','Desativar']],1)}
@@ -528,7 +532,7 @@ async function drawWl(){
  if(mobile&&!standalone&&inst==='ja'){steps='<li>Abra o app "Pedidos" pelo ícone na tela inicial do celular.</li><li>Dentro dele, ligue as notificações pelo menu.</li>'}
  else if(mobile&&!standalone&&inst){steps='<li>O app "Pedidos" já está na sua tela inicial.</li><li>Feche esta página e abra o app pelo ícone.</li><li>Dentro do app, toque em "Ligar notificações".</li>'}
  else if(mobile&&!standalone){
-  if(isIOS)steps='<li>Abra esta página no Safari.</li><li>Toque em Compartilhar (o quadrado com a seta).</li><li>Escolha "Adicionar à Tela de Início".</li><li>Abra o app "Pedidos" pelo ícone e ligue as notificações.</li>';
+  if(isIOS)steps='<li>Toque em Compartilhar, o quadrado com a seta para cima (no Safari fica embaixo, no Chrome fica ao lado do endereço).</li><li>Role e escolha "Adicionar à Tela de Início", depois "Adicionar".</li><li>Abra o app "Pedidos" pelo ícone e entre com seu e-mail e senha.</li><li>No menu, toque em Notificações e ative.</li>';
   else if(dip)btns='<button type="button" class="pri" id="wlins">Baixar o app</button>';
   else steps='<li>Abra o menu do navegador (três pontinhos).</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li><li>Abra o app "Pedidos" e ligue as notificações.</li>';
  }else if(!mobile&&!standalone){steps='<li>No celular, abra rebecasangela.com/painel.html no Chrome (Android) ou no Safari (iPhone).</li><li>Entre com o seu e-mail e senha.</li><li>Toque no menu e em "Aplicativo" para instalar.</li>'}
