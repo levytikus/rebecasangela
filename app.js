@@ -82,7 +82,7 @@ const mtxt=m=>m.sug||[m.carb,m.carb2,m.prot,m.acomp,m.acomp2].filter(Boolean).jo
 const cnt=m=>m.sug?3:KEYS5.filter(k=>m[k]).length;
 const TIT={q:'Quantas marmitas?',c:'Seus cardápios',o:'Escolha como montar',p:'Sugestões da Chef',e:'Entrega e valor',d:'Finalizar pedido',ok:'Pagamento'};
 const ORD=['q','c','o','m','p','l','e','d','ok'];
-const API='https://fgriygnczmhmomewdihu.supabase.co/functions/v1/rebeca-pedido';
+const API='https://hrrveajmbfltygfmzpka.supabase.co/functions/v1/rebeca-pedido';
 const FIELDS=['nm','tel','em','cep','bai','end','num','comp','ob'];
 // cadastro pelo CPF: quem já pediu só informa o CPF; quem é novo preenche os dados uma única vez
 const CPFOK=c=>{if(!/^\d{11}$/.test(c)||/^(\d)\1{10}$/.test(c))return false;for(const n of [9,10]){let t=0;for(let i=0;i<n;i++)t+=+c[i]*(n+1-i);if(((t*10)%11)%10!==+c[n])return false}return true};
