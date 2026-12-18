@@ -57,7 +57,7 @@ body{padding-bottom:0}
 .nt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:16px 0 4px;padding:16px 18px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line)}
 .nt-t{display:flex;flex-direction:column;gap:3px;max-width:560px;font:500 14.5px/1.5 Figtree,sans-serif;color:var(--mut)}.nt-t b{font:600 18px "Cormorant Garamond",serif;color:var(--ink)}
 .nt-b{display:flex;flex-wrap:wrap;gap:8px}.nt-b button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:600 14px Figtree,sans-serif;color:var(--coD);cursor:pointer}.nt-b button.on{background:var(--olD);border-color:var(--olD);color:#F6ECDF}
-.nt.ok{border-color:var(--ol)}
+.nt[hidden]{display:none}.nt.ok{border-color:var(--ol)}.pn-r{display:flex;align-items:center;gap:4px}.pn-top .pn-m{width:44px;padding:0;display:inline-grid;place-items:center}.pn-top .pn-m[hidden]{display:none}.nt[data-menu="1"]{display:none}.nt[data-menu="1"].open{display:flex;position:fixed;top:72px;left:16px;right:16px;z-index:60;margin:0;box-shadow:0 18px 40px -18px rgba(40,10,13,.45)}
 
 .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin:14px 0 4px}
 .tabs button{border:0;background:none;padding:10px 22px;border-radius:999px;font:600 15px Figtree;color:var(--mut);cursor:pointer}
@@ -114,7 +114,7 @@ body{padding-bottom:0}
 </style>
 </head>
 <body>
-<header class="pn-top"><div class="wrap"><img src="img/logo.png" alt="Rebeca Sângela Personal Chef" width="722" height="99"><button id="out" hidden>Sair</button></div></header>
+<header class="pn-top"><div class="wrap"><img src="img/logo.png" alt="Rebeca Sângela Personal Chef" width="722" height="99"><div class="pn-r"><button id="menu" class="pn-m" hidden aria-label="Notificações" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="out" hidden>Sair</button></div></div></header>
 <main class="pn"><div class="wrap">
  <form class="login" id="login" hidden>
   <h1>Seus pedidos</h1><p>Entre com o e-mail e a senha do painel.</p>
@@ -186,7 +186,7 @@ function render(){
 async function load(){try{const j=await call('GET');P=j.pedidos||[];BL=j.bloqueios||[];SEM=(j.semanais||[]).map(w=>({dia:Number(w.dia),t:w.t}));render();if(vw==='ag')renderAg()}catch(e){$('#list').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
 async function start(){const {data}=await sb.auth.getSession();tok=data.session?.access_token||null;
  const troca=NOVO||!!data.session?.user?.user_metadata?.trocar_senha;
- $('#login').hidden=!!tok;$('#pw').hidden=!(tok&&troca);$('#app').hidden=!tok||troca;$('#out').hidden=!tok;
+ $('#login').hidden=!!tok;$('#pw').hidden=!(tok&&troca);$('#app').hidden=!tok||troca;$('#out').hidden=!tok;$('#menu').hidden=!tok;
  if(tok&&!troca){load();notifUI();clearInterval(window.__t);window.__t=setInterval(load,60000)}}
 $('#pw').addEventListener('submit',async e=>{e.preventDefault();const a=$('#p1').value,b=$('#p2').value;$('#pmsg').textContent='';
  if(a.length<8){$('#pmsg').textContent='Use pelo menos 8 caracteres.';return}
@@ -227,6 +227,8 @@ function renderAg(){renderFx();
 }
 function setV(v){vw=v;$('#vped').hidden=v!=='ped';$('#vag').hidden=v!=='ag';$('#ttl').textContent=v==='ag'?'Agenda':'Pedidos';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='ag')renderAg()}
 document.addEventListener('click',async e=>{
+ if(e.target.closest('#menu')){const o=$('#nt').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(o));return}
+ if($('#nt').classList.contains('open')&&(!e.target.closest('#nt')||e.target.closest('#nt button')))setTimeout(ntClose,0);
  const tb=e.target.closest('.tabs button');if(tb){setV(tb.dataset.v);return}
  if(e.target.closest('#agp')){AM=new Date(AM.getFullYear(),AM.getMonth()-1,1);renderAg();return}
  if(e.target.closest('#agn')){AM=new Date(AM.getFullYear(),AM.getMonth()+1,1);renderAg();return}
@@ -245,7 +247,8 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
 let swReg=null;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;notifUI()}).catch(()=>{});
-function setNT(t,d,btns,ok){$('#nt').hidden=false;$('#nt').classList.toggle('ok',!!ok);$('#ntt').textContent=t;$('#ntd').textContent=d;$('#ntb').innerHTML=btns.map(([id,l,on])=>`<button type="button" id="${id}"${on?' class="on"':''}>${l}</button>`).join('')}
+function ntClose(){$('#nt').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
+function setNT(t,d,btns,ok){$('#nt').hidden=false;$('#nt').classList.toggle('ok',!!ok);$('#nt').dataset.menu=ok?'1':'';if(!ok)ntClose();$('#ntt').textContent=t;$('#ntd').textContent=d;$('#ntb').innerHTML=btns.map(([id,l,on])=>`<button type="button" id="${id}"${on?' class="on"':''}>${l}</button>`).join('')}
 async function notifUI(){if(!tok)return;try{await notifUI0()}finally{typeof wlCheck==='function'&&wlCheck()}}
 async function notifUI0(){
  if(isIOS&&!standalone){setNT('Instale o app no iPhone','Para receber o aviso de cada pedido novo, abra esta página no Safari, toque em Compartilhar (o quadrado com a seta) e escolha "Adicionar à Tela de Início". Depois abra o app "Pedidos" pelo ícone e ative as notificações aqui.',[]);return}
