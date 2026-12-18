@@ -90,6 +90,27 @@ body{padding-bottom:0}
 .fxr b{font:600 14.5px Figtree;min-width:0}.fxr span{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .fxr button{border:1px solid var(--line);background:#fff0;color:var(--olD);border-radius:999px;padding:7px 12px;font:600 12.5px Figtree;cursor:pointer}
 .fxr button[aria-pressed=true]{background:var(--olD);border-color:var(--olD);color:#F6ECDF}
+
+.wl{position:fixed;inset:0;z-index:95;visibility:hidden;display:grid;place-items:center;padding:20px;transition:visibility 0s .3s}
+.wl.o{visibility:visible;transition:none}
+.wl-bg{position:absolute;inset:0;background:rgba(40,10,13,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .25s}.wl.o .wl-bg{opacity:1}
+.wl-p{position:relative;width:min(400px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:var(--olD);border-radius:20px;padding:26px 22px 20px;transform:scale(.95);opacity:0;transition:transform .28s,opacity .25s;box-shadow:0 30px 70px -30px rgba(0,0,0,.7);color:#D8C2AC;font:500 15px/1.5 Figtree,sans-serif}
+.wl.o .wl-p{transform:none;opacity:1}
+.wl-p h3{font:500 26px/1.2 "Cormorant Garamond",serif;color:#F6ECDF;margin:0 0 8px;text-align:center}
+.wl-p p{margin:0 0 14px;text-align:center}
+.wl-p ol{margin:0 0 16px;padding-left:20px}.wl-p li{margin:4px 0}
+.wl-b{display:grid;gap:8px}
+.wl-b button{min-height:42px;padding:0 14px;border:0;border-radius:10px;font:600 15px Figtree,sans-serif;cursor:pointer}
+.wl-b .pri{background:var(--co);color:var(--ink)}
+.wl-b .sec{background:transparent;color:#F6ECDF;box-shadow:inset 0 0 0 1.5px rgba(246,236,223,.5)}
+.np-l{display:grid;gap:8px;margin:0 0 14px}
+.np-i{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(246,236,223,.08)}
+.np-i b{display:block;color:#F6ECDF;font-weight:600;font-size:15px}.np-i small{display:block;color:#D8C2AC;font-size:13px;line-height:1.35}
+.np-i em{font-style:normal;font-size:12px;color:#D8C2AC;white-space:nowrap}
+.np-s{flex:none;width:44px;height:26px;border-radius:13px;border:0;background:rgba(246,236,223,.25);position:relative;cursor:pointer;padding:0}
+.np-s::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#F6ECDF;transition:transform .2s}
+.np-s[aria-checked=true]{background:var(--co)}.np-s[aria-checked=true]::after{transform:translateX(18px);background:var(--ink)}
+.np-s:disabled{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
@@ -224,17 +245,53 @@ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.sta
 const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
 let swReg=null;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;notifUI()}).catch(()=>{});
 function setNT(t,d,btns,ok){$('#nt').hidden=false;$('#nt').classList.toggle('ok',!!ok);$('#ntt').textContent=t;$('#ntd').textContent=d;$('#ntb').innerHTML=btns.map(([id,l,on])=>`<button type="button" id="${id}"${on?' class="on"':''}>${l}</button>`).join('')}
-async function notifUI(){if(!tok)return;
+async function notifUI(){if(!tok)return;try{await notifUI0()}finally{typeof wlCheck==='function'&&wlCheck()}}
+async function notifUI0(){
  if(isIOS&&!standalone){setNT('Instale o app no iPhone','Para receber o aviso de cada pedido novo, abra esta página no Safari, toque em Compartilhar (o quadrado com a seta) e escolha "Adicionar à Tela de Início". Depois abra o app "Pedidos" pelo ícone e ative as notificações aqui.',[]);return}
  if(!('PushManager' in window)||!swReg){setNT('Notificações indisponíveis neste navegador','Use o Safari no iPhone (com o app instalado na Tela de Início) ou o Chrome no Android ou no computador.',[]);return}
  const sub=await swReg.pushManager.getSubscription();
- if(sub&&Notification.permission==='granted'){setNT('Notificações ativadas neste aparelho','A cada pedido novo chega um aviso, mesmo com o app fechado.',[['ntt1','Enviar teste'],['ntoff','Desativar']],1)}
+ if(sub&&Notification.permission==='granted'){setNT('Notificações ativadas neste aparelho','A cada pedido novo chega um aviso, mesmo com o app fechado.',[['ntop','Opções'],['ntt1','Enviar teste'],['ntoff','Desativar']],1)}
  else if(Notification.permission==='denied'){setNT('Notificações bloqueadas','Elas foram negadas neste aparelho. Libere em Ajustes, Notificações, Pedidos (no iPhone) ou nas permissões do site (no Android).',[])}
  else setNT('Receber aviso de pedido novo','Ative para o celular tocar e mostrar um aviso a cada pedido, mesmo com o app fechado.',[['nton','Ativar notificações',1]])}
 document.addEventListener('click',async e=>{
- if(e.target.closest('#nton')){try{const p=await Notification.requestPermission();if(p!=='granted'){notifUI();return}const {pub}=await call('POST',{acao:'vapid'});const sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(pub)});await call('POST',{acao:'push_sub',sub:sub.toJSON()});await call('POST',{acao:'push_teste'});notifUI()}catch(x){alertBox('Não foi possível ativar: '+(x.message||x))}return}
+ if(e.target.closest('#nton,#wlon')){try{const p=await Notification.requestPermission();if(p!=='granted'){notifUI();return}const {pub}=await call('POST',{acao:'vapid'});const sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(pub)});await call('POST',{acao:'push_sub',sub:sub.toJSON()});await call('POST',{acao:'push_teste'});notifUI()}catch(x){alertBox('Não foi possível ativar: '+(x.message||x))}return}
  if(e.target.closest('#ntt1')){try{const s=await swReg.pushManager.getSubscription();if(s)await call('POST',{acao:'push_sub',sub:s.toJSON()});const r=await call('POST',{acao:'push_teste'});alertBox(r.enviados?'Teste enviado. O aviso deve aparecer em instantes.':'Nenhum aparelho recebeu. Desative e ative de novo.')}catch(x){alertBox(x.message)}return}
  if(e.target.closest('#ntoff')){try{const s=await swReg.pushManager.getSubscription();if(s){await call('POST',{acao:'push_off',endpoint:s.endpoint});await s.unsubscribe()}}catch(_){}notifUI();return}});
+
+// popup de boas-vindas e opções de notificação
+const mobile=/android|iphone|ipad|ipod/i.test(navigator.userAgent)||isIOS;
+const TIPOS=[['pedido','Pedido novo','Quando um cliente finaliza um pedido.',true,true],['sinal','Sinal pago','Quando o pagamento do sinal é confirmado.',false,false],['cancelado','Pedido cancelado','Quando um pedido é cancelado.',false,false],['vespera','Atendimento amanhã','Lembrete na véspera de cada atendimento.',false,false]];
+let NP={pedido:true};try{Object.assign(NP,JSON.parse(localStorage.getItem('rs_np')||'{}'));NP.pedido=true}catch(_){}
+const saveNP=()=>{try{localStorage.setItem('rs_np',JSON.stringify(NP))}catch(_){}call('POST',{acao:'push_prefs',prefs:NP}).catch(()=>{})};
+document.body.insertAdjacentHTML('beforeend',`<div class="wl" id="wl" aria-hidden="true"><div class="wl-bg"></div><div class="wl-p" role="dialog" aria-modal="true" aria-labelledby="wlt"><div id="wlc"></div></div></div>`);
+let wlOpen=false,wlMode='wl',dip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(wlOpen)drawWl()});
+function wlHide(){wlOpen=false;$('#wl').classList.remove('o');$('#wl').setAttribute('aria-hidden','true')}
+function wlShow(){wlOpen=true;wlMode='wl';drawWl();$('#wl').classList.add('o');$('#wl').setAttribute('aria-hidden','false')}
+async function drawWl(){
+ const granted='Notification' in window&&Notification.permission==='granted';
+ let steps='',btns='';
+ if(mobile&&!standalone){
+  if(isIOS)steps='<li>Abra esta página no Safari.</li><li>Toque em Compartilhar (o quadrado com a seta).</li><li>Escolha "Adicionar à Tela de Início".</li><li>Abra o app "Pedidos" pelo ícone e ligue as notificações.</li>';
+  else if(dip)btns='<button type="button" class="pri" id="wlins">Baixar o app</button>';
+  else steps='<li>Abra o menu do navegador (três pontinhos).</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li><li>Abra o app "Pedidos" e ligue as notificações.</li>';
+ }else if(!granted)btns='<button type="button" class="pri" id="wlon">Ligar notificações</button>';
+ $('#wlc').innerHTML=`<h3 id="wlt">Baixe o app e ligue as notificações</h3><p>Assim você recebe um aviso no celular a cada pedido novo, mesmo com o app fechado.</p>${steps?'<ol>'+steps+'</ol>':''}<div class="wl-b">${btns}<button type="button" class="sec" id="wlno">Agora não</button></div>`}
+async function wlCheck(){
+ if(!tok)return;
+ let active=false;try{const sub=swReg&&await swReg.pushManager.getSubscription();active=!!sub&&Notification.permission==='granted'}catch(_){}
+ if(active&&(!mobile||standalone)){if(wlMode==='wl')wlHide();return}
+ if(wlOpen||sessionStorage.getItem('rs_wl'))return;
+ wlShow()}
+function npDraw(){
+ $('#wlc').innerHTML=`<h3 id="wlt">Opções de notificação</h3><p>Escolha quais avisos o app mostra no celular.</p><div class="np-l">${TIPOS.map(([k,t,d,on,ok])=>`<div class="np-i"><div><b>${t}</b><small>${d}</small></div>${on?'<em>Sempre ligado</em>':ok?`<button type="button" class="np-s" role="switch" data-k="${k}" aria-checked="${!!NP[k]}" aria-label="${t}"></button>`:'<em>Em breve</em>'}</div>`).join('')}</div><div class="wl-b">${TIPOS.some(t=>t[4]&&!t[3])?'<button type="button" class="pri" id="npall">Ligar todas as disponíveis</button>':''}<button type="button" class="sec" id="npx">Fechar</button></div>`}
+document.addEventListener('click',async e=>{
+ if(e.target.closest('#wlno')){try{sessionStorage.setItem('rs_wl','1')}catch(_){}wlHide();return}
+ if(e.target.closest('#wlins')&&dip){dip.prompt();try{await dip.userChoice}catch(_){}dip=null;drawWl();return}
+ if(e.target.closest('#ntop')){wlMode='np';npDraw();$('#wl').classList.add('o');$('#wl').setAttribute('aria-hidden','false');wlOpen=true;return}
+ if(e.target.closest('#npx')){wlHide();return}
+ const sw=e.target.closest('.np-s');if(sw){const k=sw.dataset.k;NP[k]=!NP[k];sw.setAttribute('aria-checked',!!NP[k]);saveNP();return}
+ if(e.target.closest('#npall')){TIPOS.forEach(([k,,,,ok])=>{if(ok)NP[k]=true});saveNP();npDraw()}});
 start();
 }
 </script>
