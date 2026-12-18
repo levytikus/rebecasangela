@@ -141,6 +141,13 @@ body{padding-bottom:0}
 .np-s[aria-checked=true]{background:var(--co)}.np-s[aria-checked=true]::after{transform:translateX(18px);background:var(--ink)}
 .np-s:disabled{opacity:.55;cursor:default}
 /* ===== painel v2 ===== */
+.mn{position:fixed;top:64px;right:max(16px,calc((100vw - 1180px)/2));z-index:70;width:min(300px,calc(100vw - 32px));padding:6px;border-radius:16px;background:#F7F1E8;border:1px solid rgba(55,16,20,.1);box-shadow:0 22px 44px -20px rgba(43,11,15,.5);transform-origin:top right;animation:mnIn .18s ease-out}
+.mn[hidden]{display:none}@keyframes mnIn{from{opacity:0;transform:scale(.96) translateY(-4px)}}
+.mn button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;border:0;border-radius:11px;background:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.mn button:hover,.mn button:focus-visible{background:#EFE5D8}
+.mn i{flex:none;width:36px;height:36px;border-radius:10px;background:#EADFD0;display:grid;place-items:center;color:var(--coD)}
+.mn b{display:block;font:600 14.5px Figtree,sans-serif}.mn small{display:block;font:500 12.5px Figtree,sans-serif;color:var(--mut)}
+
 #kpis{display:block;margin:0}
 body{background:#ECE2D5}
 .pn{padding:18px 0 56px}
@@ -303,6 +310,7 @@ body{background:#ECE2D5}
 </div></main>
 <div class="psh" id="sh" aria-hidden="true"><div class="psh-bg"></div><div class="psh-p" role="dialog" aria-modal="true" aria-label="Pedido"><div class="psh-h"><span class="psh-g"></span><button type="button" class="psh-x" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="psh-c" id="shc"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="mn" id="mn" hidden role="menu"><button type="button" role="menuitem" id="mnapp"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6m-2.5-2.5L12 14l2.5-2.5"/></svg></i><span><b>Aplicativo</b><small id="mnapps"></small></span></button><button type="button" role="menuitem" id="mnnt"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><span><b>Notificações</b><small id="mnnts"></small></span></button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -463,7 +471,10 @@ document.addEventListener('click',async e=>{
  const rk=e.target.closest('[data-rk]');if(rk){RK=rk.dataset.rk;renderRes();return}
  const rp=e.target.closest('#rvp button');if(rp){RP=rp.dataset.p;renderRes();return}
  if(e.target.closest('.at')){flt='abertos';setV('ped');render();scrollTo({top:0,behavior:'smooth'});return}
- if(e.target.closest('#menu')){const o=$('#nt').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(o));return}
+ if(e.target.closest('#menu')){const o=$('#mn').hidden;ntClose();if(o){$('#mnapps').textContent=standalone?'Você já está no app':mobile?'Instalar no celular':'Como instalar no celular';$('#mnnts').textContent=$('#nt').classList.contains('ok')?'Ativadas neste aparelho':'Desligadas neste aparelho'}$('#mn').hidden=!o;$('#menu').setAttribute('aria-expanded',String(o));return}
+ if(e.target.closest('#mnapp')){mnClose();wlShow();return}
+ if(e.target.closest('#mnnt')){mnClose();if($('#nt').dataset.menu==='1'){$('#nt').classList.add('open');$('#menu').setAttribute('aria-expanded','true')}else{$('#nt').scrollIntoView({behavior:'smooth',block:'center'})}return}
+ if(!$('#mn').hidden&&!e.target.closest('#mn'))mnClose();
  if($('#nt').classList.contains('open')&&(!e.target.closest('#nt')||e.target.closest('#nt button')))setTimeout(ntClose,0);
  const tb=e.target.closest('.tabs button');if(tb){setV(tb.dataset.v);return}
  if(e.target.closest('#agp')){AM=new Date(AM.getFullYear(),AM.getMonth()-1,1);renderAg();return}
@@ -483,6 +494,7 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
 let swReg=null;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;notifUI()}).catch(()=>{});
+function mnClose(){$('#mn').hidden=true;$('#menu').setAttribute('aria-expanded','false')}
 function ntClose(){$('#nt').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
 function setNT(t,d,btns,ok){$('#nt').hidden=false;$('#nt').classList.toggle('ok',!!ok);$('#nt').dataset.menu=ok?'1':'';if(!ok)ntClose();$('#ntt').textContent=t;$('#ntd').textContent=d;$('#ntb').innerHTML=btns.map(([id,l,on])=>`<button type="button" id="${id}"${on?' class="on"':''}>${l}</button>`).join('')}
 async function notifUI(){if(!tok)return;try{await notifUI0()}finally{typeof wlCheck==='function'&&wlCheck()}}
@@ -517,8 +529,10 @@ async function drawWl(){
   if(isIOS)steps='<li>Abra esta página no Safari.</li><li>Toque em Compartilhar (o quadrado com a seta).</li><li>Escolha "Adicionar à Tela de Início".</li><li>Abra o app "Pedidos" pelo ícone e ligue as notificações.</li>';
   else if(dip)btns='<button type="button" class="pri" id="wlins">Baixar o app</button>';
   else steps='<li>Abra o menu do navegador (três pontinhos).</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li><li>Abra o app "Pedidos" e ligue as notificações.</li>';
- }else if(!granted)btns='<button type="button" class="pri" id="wlon">Ligar notificações</button>';
- $('#wlc').innerHTML=`<h3 id="wlt">${inst&&!standalone?'App instalado':'Baixe o app e ligue as notificações'}</h3><p>Assim você recebe um aviso no celular a cada pedido novo, mesmo com o app fechado.</p>${steps?'<ol>'+steps+'</ol>':''}<div class="wl-b">${btns}<button type="button" class="sec" id="wlno">Agora não</button></div>`}
+ }else if(!mobile&&!standalone){steps='<li>No celular, abra rebecasangela.com/painel.html no Chrome (Android) ou no Safari (iPhone).</li><li>Entre com o seu e-mail e senha.</li><li>Toque no menu e em "Aplicativo" para instalar.</li>'}
+ if(standalone&&!granted)btns='<button type="button" class="pri" id="wlon">Ligar notificações</button>';
+ const tt=standalone?(granted?'Você já está no app':'Ligue as notificações'):inst?'App instalado':!mobile?'Instale no celular':'Baixe o app e ligue as notificações',tp=standalone&&granted?'O app "Pedidos" está instalado neste aparelho e os avisos de pedido novo estão ligados.':'Assim você recebe um aviso no celular a cada pedido novo, mesmo com o app fechado.';
+ $('#wlc').innerHTML=`<h3 id="wlt">${tt}</h3><p>${tp}</p>${steps?'<ol>'+steps+'</ol>':''}<div class="wl-b">${btns}<button type="button" class="sec" id="wlno">${standalone&&granted||!mobile?'Fechar':'Agora não'}</button></div>`}
 async function wlCheck(){
  if(!tok)return;
  let active=false;try{const sub=swReg&&await swReg.pushManager.getSubscription();active=!!sub&&Notification.permission==='granted'}catch(_){}
