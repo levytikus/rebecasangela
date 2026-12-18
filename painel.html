@@ -154,6 +154,7 @@ body{padding-bottom:0}
 {
 const URL_='https://fgriygnczmhmomewdihu.supabase.co',KEY='sb_publishable_B4g27mIC-y0BMbrXKQQz-Q_yy4-kar4';
 const API=URL_+'/functions/v1/rebeca-admin';
+let NOVO=/type=(invite|recovery)/.test(location.hash);
 const sb=supabase.createClient(URL_,KEY);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -184,7 +185,7 @@ function render(){
 }
 async function load(){try{const j=await call('GET');P=j.pedidos||[];BL=j.bloqueios||[];SEM=(j.semanais||[]).map(w=>({dia:Number(w.dia),t:w.t}));render();if(vw==='ag')renderAg()}catch(e){$('#list').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
 async function start(){const {data}=await sb.auth.getSession();tok=data.session?.access_token||null;
- const troca=!!data.session?.user?.user_metadata?.trocar_senha;
+ const troca=NOVO||!!data.session?.user?.user_metadata?.trocar_senha;
  $('#login').hidden=!!tok;$('#pw').hidden=!(tok&&troca);$('#app').hidden=!tok||troca;$('#out').hidden=!tok;
  if(tok&&!troca){load();notifUI();clearInterval(window.__t);window.__t=setInterval(load,60000)}}
 $('#pw').addEventListener('submit',async e=>{e.preventDefault();const a=$('#p1').value,b=$('#p2').value;$('#pmsg').textContent='';
@@ -193,7 +194,7 @@ $('#pw').addEventListener('submit',async e=>{e.preventDefault();const a=$('#p1')
  if(a==='12345678'){$('#pmsg').textContent='Escolha uma senha diferente da provisória.';return}
  const {error}=await sb.auth.updateUser({password:a,data:{trocar_senha:false}});
  if(error){$('#pmsg').textContent='Não deu para salvar a senha. Tente outra.';return}
- await sb.auth.refreshSession();start()});
+ NOVO=false;history.replaceState(null,'',location.pathname);await sb.auth.refreshSession();start()});
 $('#login').addEventListener('submit',async e=>{e.preventDefault();$('#lmsg').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(error){$('#lmsg').textContent='E-mail ou senha incorretos.';return}start()});
 $('#out').onclick=async()=>{await sb.auth.signOut();start()};
 document.addEventListener('click',async e=>{const f=e.target.closest('#flt button');if(f){flt=f.dataset.f;render();return}
