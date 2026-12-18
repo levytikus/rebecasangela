@@ -327,7 +327,7 @@ let P=[],flt='abertos',tok=null;
 async function call(method,body,again){const r=await fetch(API,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,apikey:KEY},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));
  if(r.status===401){if(!again){try{const {data}=await sb.auth.refreshSession();if(data&&data.session){tok=data.session.access_token;return call(method,body,true)}}catch(_){}}
   try{await sb.auth.signOut({scope:'local'})}catch(_){}try{Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k))}catch(_){}
-  tok=null;await start();$('#lmsg').textContent='Sua sessão expirou. Entre de novo com seu e-mail e senha.';throw new Error('Entre de novo.')}
+  tok=null;clearInterval(window.__t);await start();$('#lmsg').textContent='Sua sessão expirou. Entre de novo com seu e-mail e senha.';throw new Error('Entre de novo.')}
  if(!r.ok)throw new Error(j.erro||'Falha de conexão');return j}
 const brl0=v=>'R$ '+Math.round(Number(v)||0).toLocaleString('pt-BR');
 const DWS=['dom','seg','ter','qua','qui','sex','sáb'],MES3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MESF=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
