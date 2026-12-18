@@ -7,7 +7,7 @@ self.addEventListener('push', e => {
   e.waitUntil(self.registration.showNotification(d.title || 'Novo pedido', {
     body: d.body || 'Abra o painel para ver os detalhes.',
     icon: 'img/icon-192.png',
-    badge: 'img/icon-192.png',
+    badge: 'img/badge-96.png',
     tag: d.tag || 'pedido',
     renotify: true,
     requireInteraction: true,
