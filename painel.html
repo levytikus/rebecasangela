@@ -141,6 +141,7 @@ body{padding-bottom:0}
 .np-s[aria-checked=true]{background:var(--co)}.np-s[aria-checked=true]::after{transform:translateX(18px);background:var(--ink)}
 .np-s:disabled{opacity:.55;cursor:default}
 /* ===== painel v2 ===== */
+#login form button,#pw form button,.wl-b button,.nt .pri,.nt .sec{min-height:44px;border-radius:12px;box-shadow:none;font-size:15px}
 .mn{position:fixed;top:64px;right:max(16px,calc((100vw - 1180px)/2));z-index:70;width:min(300px,calc(100vw - 32px));padding:6px;border-radius:16px;background:#F7F1E8;border:1px solid rgba(55,16,20,.1);box-shadow:0 22px 44px -20px rgba(43,11,15,.5);transform-origin:top right;animation:mnIn .18s ease-out}
 .mn[hidden]{display:none}@keyframes mnIn{from{opacity:0;transform:scale(.96) translateY(-4px)}}
 .mn button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;border:0;border-radius:11px;background:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
@@ -167,7 +168,7 @@ body{background:#ECE2D5}
 .pnh .dl{font:600 12.5px Figtree,sans-serif;color:#C9B39B}.pnh .dl.up{color:#D9C27F}.pnh .dl.dn{color:#E3A79C}
 .hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;padding-top:14px;border-top:1px solid rgba(246,236,223,.12)}
 .hs>div{padding:0 10px;border-left:1px solid rgba(246,236,223,.12);min-width:0}.hs>div:first-child{padding-left:0;border-left:0}
-.hs b{display:block;font:500 24px/1.1 "Cormorant Garamond",serif;color:#F6ECDF}.hs span{font:500 12px/1.3 Figtree,sans-serif;color:#C9B39B}
+.hs b{display:block;font:500 clamp(19px,5.6vw,24px)/1.1 "Cormorant Garamond",serif;color:#F6ECDF;white-space:nowrap}.hs span{font:500 12px/1.3 Figtree,sans-serif;color:#C9B39B}
 .hs b.g{color:var(--co)}
 .hn{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(246,236,223,.07);font:500 13px/1.35 Figtree,sans-serif;color:#E7D5C0;width:100%;border:0;text-align:left;cursor:pointer}
 .hn svg{flex:none;color:var(--co)}.hn b{color:#F6ECDF;font-weight:600}
@@ -327,7 +328,7 @@ let P=[],flt='abertos',tok=null;
 async function call(method,body,again){const r=await fetch(API,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,apikey:KEY},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));
  if(r.status===401){if(!again){try{const {data}=await sb.auth.refreshSession();if(data&&data.session){tok=data.session.access_token;return call(method,body,true)}}catch(_){}}
   try{await sb.auth.signOut({scope:'local'})}catch(_){}try{Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k))}catch(_){}
-  tok=null;clearInterval(window.__t);await start();$('#lmsg').textContent='Sua sessão expirou. Entre de novo com seu e-mail e senha.';throw new Error('Entre de novo.')}
+  tok=null;clearInterval(window.__t);try{wlHide();shClose();mnClose()}catch(_){}await start();$('#lmsg').textContent='Sua sessão expirou. Entre de novo com seu e-mail e senha.';throw new Error('Entre de novo.')}
  if(!r.ok)throw new Error(j.erro||'Falha de conexão');return j}
 const brl0=v=>'R$ '+Math.round(Number(v)||0).toLocaleString('pt-BR');
 const DWS=['dom','seg','ter','qua','qui','sex','sáb'],MES3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],MESF=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
