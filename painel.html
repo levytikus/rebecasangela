@@ -476,7 +476,7 @@ document.addEventListener('click',async e=>{
  const rk=e.target.closest('[data-rk]');if(rk){RK=rk.dataset.rk;renderRes();return}
  const rp=e.target.closest('#rvp button');if(rp){RP=rp.dataset.p;renderRes();return}
  if(e.target.closest('.at')){flt='abertos';setV('ped');render();scrollTo({top:0,behavior:'smooth'});return}
- if(e.target.closest('#menu')){const o=$('#mn').hidden;ntClose();if(o){$('#mnapps').textContent=standalone?'Você já está no app':mobile?'Instalar no celular':'Como instalar no celular';$('#mnnts').textContent=$('#nt').classList.contains('ok')?'Ativadas neste aparelho':'Desligadas neste aparelho'}$('#mn').hidden=!o;$('#menu').setAttribute('aria-expanded',String(o));return}
+ if(e.target.closest('#menu')){const o=$('#mn').hidden;ntClose();if(o){$('#mnapps').textContent=standalone?'Você já está no app':mobile?'Instalar no celular':'Como instalar no celular';$('#mnnts').textContent=$('#nt').classList.contains('ok')?'Ativadas neste aparelho':(isIOS&&!standalone)?'Só pelo app instalado':'Desligadas neste aparelho'}$('#mn').hidden=!o;$('#menu').setAttribute('aria-expanded',String(o));return}
  if(e.target.closest('#mnapp')){mnClose();wlMenu=true;wlShow();return}
  if(e.target.closest('#mnnt')){mnClose();if($('#nt').dataset.menu==='1'){$('#nt').classList.add('open');$('#menu').setAttribute('aria-expanded','true')}else{$('#nt').scrollIntoView({behavior:'smooth',block:'center'})}return}
  if(!$('#mn').hidden&&!e.target.closest('#mn'))mnClose();
@@ -504,7 +504,7 @@ function ntClose(){$('#nt').classList.remove('open');$('#menu').setAttribute('ar
 function setNT(t,d,btns,ok){$('#nt').hidden=false;$('#nt').classList.toggle('ok',!!ok);$('#nt').dataset.menu=ok?'1':'';if(!ok)ntClose();$('#ntt').textContent=t;$('#ntd').textContent=d;$('#ntb').innerHTML=btns.map(([id,l,on])=>`<button type="button" id="${id}"${on?' class="on"':''}>${l}</button>`).join('')}
 async function notifUI(){if(!tok)return;try{await notifUI0()}finally{typeof wlCheck==='function'&&wlCheck()}}
 async function notifUI0(){
- if(isIOS&&!standalone){setNT('Instale o app no iPhone','Toque em Compartilhar (o quadrado com a seta para cima: no Safari fica embaixo, no Chrome fica ao lado do endereço), role e escolha "Adicionar à Tela de Início". Depois abra o app "Pedidos" pelo ícone, entre com seu e-mail e senha e ative as notificações pelo menu.',[]);return}
+ if(isIOS&&!standalone){setNT('No navegador o aviso não liga','No iPhone o aviso só funciona pelo app. Toque em Compartilhar, escolha "Adicionar à Tela de Início" e abra o app "Pedidos" pelo ícone. Lá dentro, entre de novo com e-mail e senha e ligue as notificações pelo menu.',[]);return}
  if(!('PushManager' in window)||!swReg){setNT('Notificações indisponíveis neste navegador','Use o Safari no iPhone (com o app instalado na Tela de Início) ou o Chrome no Android ou no computador.',[]);return}
  const sub=await swReg.pushManager.getSubscription();
  if(sub&&Notification.permission==='granted'){setNT('Notificações ativadas neste aparelho','A cada pedido novo chega um aviso, mesmo com o app fechado.',[['ntop','Opções'],['ntt1','Enviar teste'],['ntoff','Desativar']],1)}
