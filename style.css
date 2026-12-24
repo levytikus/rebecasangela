@@ -107,8 +107,8 @@ p{margin:0}img{display:block;max-width:100%}a{color:inherit}
 .pu{display:block;font:500 13.5px Figtree,sans-serif;color:var(--mut);text-align:right}
 .inc{margin-top:auto;padding-top:16px;font-size:15px;color:var(--mut)}
 .extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
-.ex{border:1.5px dashed var(--line);border-radius:16px;padding:18px 20px;font-size:15.5px;color:var(--mut)}
-.ex b{display:block;color:var(--ink);font:500 21px "Cormorant Garamond",serif;margin-bottom:2px;white-space:nowrap}
+.xs{border:1.5px dashed var(--line);border-radius:16px;padding:18px 20px;font-size:15.5px;color:var(--mut)}
+.xs b{display:block;color:var(--ink);font:500 21px "Cormorant Garamond",serif;margin-bottom:2px;white-space:nowrap}
 @media(max-width:980px){.cards{grid-template-columns:minmax(0,1fr)}.card .ds{min-height:0}.extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.extras{grid-template-columns:minmax(0,1fr)}}
 
@@ -252,7 +252,7 @@ details p{padding:0 0 22px;color:var(--mut);max-width:68ch}
  .nx:not(.go){display:none}.next{gap:0}
  .steps{gap:26px;margin-top:32px}.st p{font-size:15px}
  .hero{padding:14px 0 40px}.scene{max-width:330px!important}.hero .lead{margin:16px 0 24px}.facts{margin-top:26px;padding-top:18px}
- .cards{margin-top:28px;gap:16px}.card{padding:24px 20px 20px}.extras{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.ex{padding:14px;font-size:14px}.ex b{font-size:18px}
+ .cards{margin-top:28px;gap:16px}.card{padding:24px 20px 20px}.extras{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.xs{padding:14px;font-size:14px}.xs b{font-size:18px}
  .q.hide{display:none}.more{display:flex;width:100%;margin-top:4px}
  .mk .chips.dk{display:none}
  .panel{padding:20px}.bld{margin-top:26px;gap:16px}.panel+.panel{margin-top:14px}
